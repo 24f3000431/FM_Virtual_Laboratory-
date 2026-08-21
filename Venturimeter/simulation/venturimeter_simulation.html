@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venturimeter Test Rig — Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --bg:#eef6fb;
+    --panel:#ffffff;
+    --sky:#38bdf8;
+    --sky-mid:#0ea5e9;
+    --sky-dark:#0369a1;
+    --navy:#0c4a6e;
+    --ink:#122b3d;
+    --muted:#5b7285;
+    --line:#d7e6f0;
+    --line-strong:#9db6c6;
+    --water-light:#aee0f7;
+    --water-mid:#6dc3ee;
+    --water-dark:#2f6fb0;
+    --success:#15803d;
+    --success-bg:#dcfce7;
+    --danger:#dc2626;
+    --amber:#b45309;
+    --amber-bg:#fef3c7;
+    --shadow:0 6px 20px rgba(12,74,110,0.08);
+    --shadow-sm:0 2px 8px rgba(12,74,110,0.07);
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:
+      radial-gradient(1100px 480px at 8% -10%, #e3f4fd 0%, transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, #eaf8ff 0%, transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:24px 20px 56px;
+  }
+  .wrap{max-width:1400px; margin:0 auto;}
+
+  header.topbar{
+    background:linear-gradient(135deg, var(--navy) 0%, var(--sky-dark) 55%, var(--sky-mid) 100%);
+    border-radius:18px; padding:20px 26px; color:#fff; box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brandblock{display:flex; align-items:center; gap:14px;}
+  .brand-icon{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,0.15);
+    display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.35);flex:none;}
+  .brand-icon svg{width:24px;height:24px;}
+  h1{font-family:var(--font-display); font-size:1.42rem; margin:0; font-weight:700;}
+  .subtitle{font-size:0.8rem; opacity:0.9; margin-top:2px;}
+  .eyebrow{font-family:var(--font-mono); font-size:0.66rem; letter-spacing:1.4px; text-transform:uppercase; opacity:0.8;}
+
+  .status-strip{
+    margin-top:16px; background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--sky-mid);
+    border-radius:12px; padding:12px 18px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow-sm); font-size:0.88rem;
+  }
+  .status-strip .step-badge{font-family:var(--font-mono); font-size:0.66rem; background:var(--sky-mid); color:#fff;
+    padding:4px 9px; border-radius:7px; flex:none; letter-spacing:0.5px;}
+  .status-strip.done{border-left-color:var(--success);}
+  .status-strip.done .step-badge{background:var(--success);}
+
+  .row-top{display:grid; grid-template-columns: 1fr 1.9fr 1fr; gap:18px; margin-top:18px;}
+  @media (max-width:1060px){ .row-top{grid-template-columns:1fr;} }
+
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
+  .card-head{padding:13px 17px; background:linear-gradient(180deg,#f3faff,#ffffff); border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .card-head h2{font-family:var(--font-display); font-size:0.96rem; margin:0; color:var(--navy); display:flex; align-items:center; gap:8px;}
+  .card-head h2 .num{font-family:var(--font-mono); font-size:0.63rem; background:var(--navy); color:#fff; padding:2px 7px; border-radius:6px;}
+  .card-body{padding:17px;}
+  .hint{font-size:0.74rem; color:var(--muted); margin:0;}
+
+  /* ===== controls ===== */
+  .ctrl-group{margin-bottom:18px;}
+  .ctrl-group:last-child{margin-bottom:0;}
+  .ctrl-title{font-family:var(--font-mono); font-size:0.66rem; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
+
+  .toggle-row{display:flex; align-items:center; gap:12px;}
+  .switch-btn{
+    font-family:var(--font-body); font-weight:700; font-size:0.82rem; border-radius:24px; border:1.5px solid var(--line-strong);
+    background:#fff; color:var(--muted); padding:8px 18px; cursor:pointer; transition:all .18s ease;
+  }
+  .switch-btn.on{background:var(--sky-mid); border-color:var(--sky-mid); color:#fff; box-shadow:0 0 0 4px rgba(56,189,248,0.18);}
+  .switch-note{font-size:0.74rem; color:var(--muted);}
+
+  .valve-readout{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+  .valve-readout .pctnum{font-family:var(--font-mono); font-weight:700; color:var(--sky-dark); font-size:1rem;}
+  input[type=range].hud-slider{-webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:3px;
+    background:linear-gradient(90deg, var(--sky-mid) var(--fill,0%), var(--line) var(--fill,0%)); outline:none;}
+  input[type=range].hud-slider::-webkit-slider-thumb{-webkit-appearance:none; width:18px; height:18px; border-radius:50%;
+    background:#fff; border:3px solid var(--sky-mid); box-shadow:0 1px 4px rgba(0,0,0,0.25); cursor:pointer; margin-top:-6px;}
+  input[type=range].hud-slider:disabled{opacity:0.4;}
+
+  .readout-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .readout{background:var(--navy); border-radius:10px; padding:9px 11px; color:#dff4ff;}
+  .readout .lab{font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.6px; opacity:0.75; text-transform:uppercase;}
+  .readout .val{font-family:var(--font-mono); font-size:1.05rem; font-weight:600; color:#fff; margin-top:2px;}
+
+  .btn{font-family:var(--font-body); font-weight:600; font-size:0.82rem; border-radius:10px; border:1px solid var(--line-strong);
+    background:#fff; color:var(--navy); padding:9px 15px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; transition:all .15s ease;}
+  .btn:hover:not(:disabled){border-color:var(--sky-mid); box-shadow:0 0 0 3px rgba(56,189,248,0.14);}
+  .btn:disabled{opacity:0.4; cursor:not-allowed;}
+  .btn-primary{background:var(--sky-mid); border-color:var(--sky-mid); color:#fff;}
+  .btn-primary:hover:not(:disabled){background:var(--sky-dark); box-shadow:none;}
+  .btn-success{background:var(--success); border-color:var(--success); color:#fff;}
+  .btn-danger-outline{background:#fff; border-color:var(--danger); color:var(--danger);}
+  .btn-block{width:100%; justify-content:center;}
+  .btn-sm{padding:7px 12px; font-size:0.76rem;}
+  .icon-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;color:var(--sky-dark);
+    cursor:pointer; display:flex;align-items:center;justify-content:center; transition:all .15s ease;}
+  .icon-btn:hover{border-color:var(--sky-mid); box-shadow:0 0 0 3px rgba(56,189,248,0.14);}
+
+  /* ===== canvas ===== */
+  .canvas-wrap{position:relative;}
+  .canvas-svg, .tank-svg{width:100%; height:auto; display:block;}
+  .hm-badge{position:absolute; top:6px; right:6px; background:#fff; border:1.5px solid var(--sky-mid); border-radius:8px;
+    padding:6px 11px; font-family:var(--font-mono); font-size:0.78rem; color:var(--sky-dark); font-weight:700; box-shadow:var(--shadow-sm);}
+
+  .lcd-panel{background:var(--navy); border-radius:10px; padding:9px 12px; display:flex; justify-content:space-around; margin-top:12px;}
+  .lcd-item{text-align:center;}
+  .lcd-item .lab{font-family:var(--font-mono); font-size:0.58rem; color:#8fd4ee; letter-spacing:1px;}
+  .lcd-item .val{font-family:var(--font-mono); font-size:1.1rem; color:#fff; font-weight:700;}
+
+  .drain-row{display:flex; justify-content:space-between; align-items:center; margin-top:12px;}
+
+  /* ===== telemetry row ===== */
+  .telemetry-inner{display:flex; flex-wrap:wrap; align-items:center; gap:24px;}
+  .sw-block{text-align:center;}
+  .sw-sub{font-family:var(--font-mono); font-size:0.62rem; color:var(--muted); letter-spacing:1px; margin-bottom:3px;}
+  .sw-display{font-family:var(--font-mono); font-size:1.7rem; font-weight:700; color:var(--sky-dark);
+    background:#f0faff; border:1px solid var(--line); border-radius:8px; padding:6px 16px;}
+  .sw-controls{display:flex; gap:8px;}
+  .telemetry-readouts{display:flex; gap:16px; font-size:0.78rem; color:var(--muted);}
+  .telemetry-readouts b{color:var(--navy);}
+  .addrow-btn{margin-left:auto;}
+  .msg-inline{font-size:0.76rem; margin-top:8px; display:none; padding:8px 10px; border-radius:8px;}
+  .msg-inline.show{display:block;}
+  .msg-inline.warn{background:var(--amber-bg); color:var(--amber);}
+  .msg-inline.ok{background:var(--success-bg); color:var(--success);}
+
+  /* ===== observation table (matches reference layout) ===== */
+  .table-scroll{overflow-x:auto; margin-top:12px; border:1px solid var(--line-strong); border-radius:10px;}
+  table{width:100%; border-collapse:collapse; font-size:0.8rem; min-width:920px;}
+  thead th{background:#f3faff; color:var(--navy); font-weight:700; padding:9px 10px; text-align:center;
+    border:1px solid var(--line-strong); white-space:nowrap;}
+  thead tr:first-child th{background:#e4f4fc;}
+  tbody td{padding:9px 10px; text-align:center; border:1px solid var(--line); font-family:var(--font-mono); color:var(--ink);}
+  tbody tr:nth-child(even){background:#f8fcff;}
+  tbody tr:hover{background:#eaf6ff;}
+  .empty-row td{font-family:var(--font-body); color:var(--muted); padding:22px; font-style:italic;}
+  tfoot td{padding:10px 10px; font-weight:700; background:#e7f5fe; color:var(--navy); text-align:center; border:1px solid var(--line-strong);}
+  .row-actions{display:flex; gap:6px; justify-content:center;}
+  .mini-btn{width:24px;height:24px; border-radius:5px; border:1px solid var(--line-strong); background:#fff; color:var(--muted);
+    cursor:pointer; font-size:0.7rem; display:flex; align-items:center; justify-content:center;}
+  .mini-btn:hover{border-color:var(--sky-mid); color:var(--sky-dark);}
+  .mini-btn.del:hover{border-color:var(--danger); color:var(--danger);}
+  .cell-input{width:58px; border:1px solid var(--sky-mid); border-radius:4px; font-family:var(--font-mono); font-size:0.76rem;
+    padding:3px 4px; text-align:center;}
+
+  footer.credit{text-align:center; margin-top:22px; color:var(--muted); font-size:0.74rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brandblock">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 6h6l3 6-3 6H3M21 6h-6l-3 6 3 6h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>Venturimeter Test Rig</h1>
+        <div class="subtitle">Determination of Coefficient of Discharge (C<sub>d</sub>) — Simulation</div>
+      </div>
+    </div>
+    <div class="eyebrow">Fluid Mechanics Lab · Digital Simulation</div>
+  </header>
+
+  <div class="status-strip" id="statusStrip">
+    <span class="step-badge" id="stepBadge">STEP 1</span>
+    <span id="stepText">Switch the <strong>Main Pump</strong> ON to begin water flow.</span>
+  </div>
+
+  <!-- ===== ROW 1 ===== -->
+  <div class="row-top">
+
+    <!-- Control Panel -->
+    <div class="card">
+      <div class="card-head"><h2><span class="num">A</span> Control Panel</h2></div>
+      <div class="card-body">
+
+        <div class="ctrl-group">
+          <div class="ctrl-title">Main Pump</div>
+          <div class="toggle-row">
+            <button class="switch-btn" id="pumpBtn">OFF</button>
+            <span class="switch-note" id="pumpNote">click to energize</span>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-title">Inlet Control Valve</div>
+          <div class="valve-readout"><span class="hint">flow velocity</span><span class="pctnum" id="valvePctLabel">0%</span></div>
+          <input type="range" class="hud-slider" id="valveSlider" min="0" max="100" value="0" step="1" disabled style="--fill:0%;">
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-title">Live Parameters</div>
+          <div class="readout-grid">
+            <div class="readout"><div class="lab">Q true</div><div class="val" id="liveQtrue">0<span style="font-size:0.6rem;"> cm³/s</span></div></div>
+            <div class="readout"><div class="lab">x = x₁−x₂</div><div class="val" id="liveHm">0.0<span style="font-size:0.6rem;"> cm</span></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Central Simulation Canvas -->
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="num">B</span> Central Simulation Canvas</h2>
+        <p class="hint">Upstream → Converging Cone → Throat → Diverging Cone → Downstream</p>
+      </div>
+      <div class="card-body">
+        <div class="canvas-wrap">
+          <div class="hm-badge">h<sub>m</sub> = <span id="hmOverlay">0.0</span> cm</div>
+          <svg class="canvas-svg" viewBox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="waterFillG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c7ecfb"/>
+                <stop offset="1" stop-color="#aee0f7"/>
+              </linearGradient>
+              <linearGradient id="darkLiqG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#3f7fc4"/>
+                <stop offset="0.5" stop-color="#2f6fb0"/>
+                <stop offset="1" stop-color="#3f7fc4"/>
+              </linearGradient>
+            </defs>
+
+            <!-- pipe body fill -->
+            <path d="M10,20 L110,20 L260,85 L320,85 L470,20 L610,20
+                     L610,170 L470,170 L320,105 L260,105 L110,170 L10,170 Z"
+                  fill="url(#waterFillG)"/>
+            <!-- pipe outline top/bottom -->
+            <path d="M10,20 L110,20 L260,85 L320,85 L470,20 L610,20" fill="none" stroke="#122b3d" stroke-width="2.2"/>
+            <path d="M10,170 L110,170 L260,105 L320,105 L470,170 L610,170" fill="none" stroke="#122b3d" stroke-width="2.2"/>
+            <line x1="10" y1="20" x2="10" y2="170" stroke="#122b3d" stroke-width="2.2"/>
+            <line x1="610" y1="20" x2="610" y2="170" stroke="#122b3d" stroke-width="2.2"/>
+
+            <!-- centerline -->
+            <line x1="15" y1="95" x2="605" y2="95" stroke="#7a95a6" stroke-width="1" stroke-dasharray="5 4"/>
+
+            <!-- flow streamlines -->
+            <g id="flowUp" stroke="#0ea5e9" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.85">
+              <path d="M25,55 H95" stroke-dasharray="7 9"/>
+              <path d="M25,95 H95" stroke-dasharray="7 9"/>
+              <path d="M25,135 H95" stroke-dasharray="7 9"/>
+            </g>
+            <g id="flowThroat" stroke="#0ea5e9" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.95">
+              <path d="M264,95 H316" stroke-dasharray="4 6"/>
+            </g>
+            <g id="flowDown" stroke="#0ea5e9" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.85">
+              <path d="M485,55 H595" stroke-dasharray="7 9"/>
+              <path d="M485,95 H595" stroke-dasharray="7 9"/>
+              <path d="M485,135 H595" stroke-dasharray="7 9"/>
+            </g>
+
+            <!-- tap bars: upstream (D) -->
+            <line x1="106" y1="20" x2="106" y2="170" stroke="#122b3d" stroke-width="3.5"/>
+            <line x1="114" y1="20" x2="114" y2="170" stroke="#122b3d" stroke-width="3.5"/>
+            <line x1="110" y1="40" x2="110" y2="150" stroke="#122b3d" stroke-width="1.4" marker-start="url(#arrowUp)" marker-end="url(#arrowDown)"/>
+            <text x="96" y="98" text-anchor="end" font-family="Space Grotesk" font-size="13" fill="#122b3d">D</text>
+
+            <!-- tap bars: throat (d) -->
+            <line x1="286" y1="85" x2="286" y2="105" stroke="#122b3d" stroke-width="3.5"/>
+            <line x1="294" y1="85" x2="294" y2="105" stroke="#122b3d" stroke-width="3.5"/>
+            <line x1="290" y1="87" x2="290" y2="103" stroke="#122b3d" stroke-width="1.2" marker-start="url(#arrowUp)" marker-end="url(#arrowDown)"/>
+            <text x="290" y="72" text-anchor="middle" font-family="Space Grotesk" font-size="12" fill="#122b3d">d</text>
+            <path d="M300,60 L292,83" stroke="#122b3d" stroke-width="1.2" marker-end="url(#arrowDown)"/>
+
+            <defs>
+              <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+                <path d="M0,0 L4,7 L8,0" fill="none" stroke="#122b3d" stroke-width="1.3"/>
+              </marker>
+              <marker id="arrowUp" markerWidth="8" markerHeight="8" refX="4" refY="1" orient="auto">
+                <path d="M0,7 L4,0 L8,7" fill="none" stroke="#122b3d" stroke-width="1.3"/>
+              </marker>
+            </defs>
+
+            <!-- section labels -->
+            <text x="55" y="12" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="12" fill="#0c4a6e">Upstream</text>
+            <text x="185" y="12" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="12" fill="#0c4a6e">Converging cone</text>
+            <text x="290" y="12" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="12" fill="#0c4a6e">Throat</text>
+            <text x="395" y="12" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="12" fill="#0c4a6e">Diverging cone</text>
+            <text x="555" y="12" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="12" fill="#0c4a6e">Downstream</text>
+
+            <!-- manometer stems -->
+            <path d="M110,170 L110,280 Q110,300 130,300 L270,300 Q290,300 290,280 L290,105"
+                  fill="none" stroke="#122b3d" stroke-width="2.2"/>
+            <!-- static dark liquid pool at the bend -->
+            <path d="M112,282 Q112,298 130,298 L270,298 Q288,298 288,282 L288,275 L112,275 Z" fill="url(#darkLiqG)"/>
+            <!-- dynamic liquid columns -->
+            <rect id="liqLeft" x="112" y="240" width="16" height="42" fill="url(#darkLiqG)"/>
+            <rect id="liqRight" x="272" y="240" width="16" height="42" fill="url(#darkLiqG)"/>
+            <!-- interface level ticks -->
+            <line id="tickLeft" x1="98" y1="240" x2="112" y2="240" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <line id="tickRight" x1="288" y1="240" x2="302" y2="240" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="120" y="315" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5b7285">x₁</text>
+            <text x="280" y="315" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5b7285">x₂</text>
+            <text x="200" y="322" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="12" fill="#0c4a6e">Manometer</text>
+
+            <!-- hm double arrow -->
+            <line id="hmArrowLine" x1="245" y1="230" x2="245" y2="250" stroke="#0369a1" stroke-width="1.4"
+                  marker-start="url(#arrowUp2)" marker-end="url(#arrowDown2)"/>
+            <text id="hmArrowLabel" x="256" y="242" font-family="IBM Plex Mono" font-size="10" fill="#0369a1">h_m</text>
+            <defs>
+              <marker id="arrowDown2" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+                <path d="M0,0 L4,7 L8,0" fill="none" stroke="#0369a1" stroke-width="1.3"/>
+              </marker>
+              <marker id="arrowUp2" markerWidth="8" markerHeight="8" refX="4" refY="1" orient="auto">
+                <path d="M0,7 L4,0 L8,7" fill="none" stroke="#0369a1" stroke-width="1.3"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collecting Tank -->
+    <div class="card">
+      <div class="card-head"><h2><span class="num">C</span> Collecting Tank</h2></div>
+      <div class="card-body">
+        <svg class="tank-svg" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="20" width="120" height="200" fill="#f7fcff" stroke="#122b3d" stroke-width="2" rx="4"/>
+          <rect id="tankWaterFill" x="43" y="217" width="114" height="0" fill="url(#waterFillG2)"/>
+          <defs>
+            <linearGradient id="waterFillG2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a9dcf3"/><stop offset="1" stop-color="#5fb7e6"/>
+            </linearGradient>
+          </defs>
+          <g font-size="9" fill="#5b7285" font-family="IBM Plex Mono">
+            <line x1="30" y1="220" x2="40" y2="220" stroke="#9db6c6"/><text x="26" y="223" text-anchor="end">0</text>
+            <line x1="30" y1="187" x2="40" y2="187" stroke="#9db6c6"/><text x="26" y="190" text-anchor="end">5</text>
+            <line x1="30" y1="154" x2="40" y2="154" stroke="#9db6c6"/><text x="26" y="157" text-anchor="end">10</text>
+            <line x1="30" y1="121" x2="40" y2="121" stroke="#9db6c6"/><text x="26" y="124" text-anchor="end">15</text>
+            <line x1="30" y1="88" x2="40" y2="88" stroke="#9db6c6"/><text x="26" y="91" text-anchor="end">20</text>
+            <line x1="30" y1="55" x2="40" y2="55" stroke="#9db6c6"/><text x="26" y="58" text-anchor="end">25</text>
+            <line x1="30" y1="22" x2="40" y2="22" stroke="#9db6c6"/><text x="26" y="25" text-anchor="end">30</text>
+          </g>
+          <text x="100" y="240" text-anchor="middle" font-size="9" fill="#5b7285" letter-spacing="1">GLASS GAUGE (cm)</text>
+        </svg>
+        <div class="lcd-panel">
+          <div class="lcd-item"><div class="lab">LEVEL</div><div class="val" id="liveLevel">0.0</div></div>
+        </div>
+        <div class="drain-row">
+          <span class="ctrl-title" style="margin:0;">Drain Valve</span>
+          <button class="switch-btn" id="drainBtn">OPEN</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== ROW 2: Telemetry ===== -->
+  <div class="card" style="margin-top:18px;">
+    <div class="card-head"><h2><span class="num">D</span> Tools &amp; Telemetry</h2></div>
+    <div class="card-body">
+      <div class="telemetry-inner">
+        <div class="sw-block">
+          <div class="sw-sub">STOPWATCH — TIME FOR 2 CM RISE</div>
+          <div class="sw-display" id="swDisplay">00:00.0</div>
+        </div>
+        <div class="sw-controls">
+          <button class="btn btn-primary" id="startBtn" disabled>▶ Start</button>
+          <button class="btn" id="resetBtn" disabled>Reset</button>
+        </div>
+        <div class="telemetry-readouts">
+          <span>x₁ <b id="tX1">—</b> cm</span>
+          <span>x₂ <b id="tX2">—</b> cm</span>
+          <span>Head h <b id="tHead">—</b> m H₂O</span>
+        </div>
+        <button class="btn btn-success addrow-btn" id="addRowBtn" disabled>💾 Add Row to Observation Table</button>
+      </div>
+      <div class="msg-inline" id="telemetryMsg"></div>
+    </div>
+  </div>
+
+  <!-- ===== ROW 3: Observation Table ===== -->
+  <div class="card" style="margin-top:18px;">
+    <div class="card-head">
+      <h2><span class="num">E</span> Observation Table</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" id="copyBtn" title="Copy table">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        </button>
+        <button class="icon-btn" id="downloadBtn" title="Download CSV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke-linecap="round"/></svg>
+        </button>
+        <button class="btn btn-sm" id="clearTableBtn">Clear</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="hint">x = x₁−x₂ &nbsp;·&nbsp; Head h = x·(S<sub>Hg</sub>/S<sub>w</sub> − 1) &nbsp;·&nbsp; Q<sub>th</sub> = a₁a₂/√(a₁²−a₂²)·√(2gh) &nbsp;·&nbsp; Q<sub>act</sub> = A<sub>tank</sub>·ΔH/t &nbsp;·&nbsp; C<sub>d</sub> = Q<sub>act</sub>/Q<sub>th</sub></p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">Trial</th>
+              <th colspan="2">Manometer readings of Hg (m × 10⁻²)</th>
+              <th rowspan="2">x = x₁−x₂<br>(m × 10⁻²)</th>
+              <th rowspan="2">Head h<br>(m H₂O)</th>
+              <th rowspan="2">Time for 2 cm<br>rise (s)</th>
+              <th colspan="2">Discharge (cm³/s)</th>
+              <th rowspan="2">C<sub>d</sub></th>
+              <th rowspan="2">Actions</th>
+            </tr>
+            <tr>
+              <th>x₁</th><th>x₂</th>
+              <th>Q<sub>act</sub></th><th>Q<sub>th</sub></th>
+            </tr>
+          </thead>
+          <tbody id="obsBody">
+            <tr class="empty-row"><td colspan="10">No trials logged yet — run the stopwatch and click "Add Row".</td></tr>
+          </tbody>
+          <tfoot id="obsFoot" style="display:none;">
+            <tr><td colspan="9" style="text-align:right;">Average C<sub>d</sub> →</td><td id="avgCd">—</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="credit">Venturimeter Simulation · d₁ = 5.0 cm, d₂ = 2.0 cm, A<sub>tank</sub> = 0.09 m² · manometer fluid: mercury (S = 13.6)</footer>
+</div>
+
+<script>
+(function(){
+  // ===== constants (cm - s system) =====
+  const g = 981;
+  const D1 = 5, D2 = 2;
+  const A1 = Math.PI/4*D1*D1;
+  const A2 = Math.PI/4*D2*D2;
+  const K = (A1*A2)/Math.sqrt(A1*A1-A2*A2);
+  const SG_FACTOR = 12.6;      // (13.6 - 1)
+  const A_TANK = 900;          // cm^2
+  const Q_MAX = 1200;          // cm^3/s at 100% valve
+  const GAUGE_MAX = 30;
+  const RISE_TARGET = 2;       // cm, matches "time for 2 cm rise"
+  const BASELINE = 14.5;       // cm, average manometer level
+
+  let pumpOn=false, valvePct=0, drainClosed=false;
+  let tankLevel=0, x1=BASELINE, x2=BASELINE;
+  let running=false, startTime=0, startLevel=0, elapsed=0, pendingReady=false, lastT=0;
+  let records=[];
+
+  const el=id=>document.getElementById(id);
+  const pumpBtn=el('pumpBtn'), pumpNote=el('pumpNote');
+  const valveSlider=el('valveSlider'), valvePctLabel=el('valvePctLabel');
+  const liveQtrue=el('liveQtrue'), liveHm=el('liveHm'), hmOverlay=el('hmOverlay');
+  const liqLeft=el('liqLeft'), liqRight=el('liqRight'), tickLeft=el('tickLeft'), tickRight=el('tickRight');
+  const hmArrowLine=el('hmArrowLine'), hmArrowLabel=el('hmArrowLabel');
+  const flowUp=el('flowUp'), flowThroat=el('flowThroat'), flowDown=el('flowDown');
+  const tankWaterFill=el('tankWaterFill'), liveLevel=el('liveLevel');
+  const drainBtn=el('drainBtn');
+  const swDisplay=el('swDisplay'), startBtn=el('startBtn'), resetBtn=el('resetBtn');
+  const tX1=el('tX1'), tX2=el('tX2'), tHead=el('tHead');
+  const addRowBtn=el('addRowBtn'), telemetryMsg=el('telemetryMsg');
+  const obsBody=el('obsBody'), obsFoot=el('obsFoot'), avgCd=el('avgCd');
+  const stepBadge=el('stepBadge'), stepText=el('stepText'), statusStrip=el('statusStrip');
+  const copyBtn=el('copyBtn'), downloadBtn=el('downloadBtn'), clearTableBtn=el('clearTableBtn');
+
+  function flash(elm,text,cls){ elm.textContent=text; elm.className='msg-inline show '+cls; clearTimeout(elm._t); elm._t=setTimeout(()=>elm.classList.remove('show'),3200); }
+  function fmtTime(s){ const m=Math.floor(s/60), sec=s-m*60; return String(m).padStart(2,'0')+':'+sec.toFixed(1).padStart(4,'0'); }
+  function setStep(n,text,done){ stepBadge.textContent='STEP '+n; stepText.innerHTML=text; statusStrip.classList.toggle('done',!!done); }
+
+  function refreshStep(){
+    if(!pumpOn){ setStep(1,'Switch the <strong>Main Pump</strong> ON to begin water flow.'); return; }
+    if(valvePct===0){ setStep(2,'Open the <strong>Inlet Control Valve</strong> to set a flow velocity.'); return; }
+    if(!drainClosed){ setStep(3,'Close the <strong>Drain Valve</strong> so the tank begins collecting water.'); return; }
+    if(!running && !pendingReady){ setStep(4,'Click <strong>Start</strong> to time the 2&nbsp;cm tank rise.'); return; }
+    if(running){ setStep(5,'Timing in progress — waiting for the 2&nbsp;cm rise…'); return; }
+    if(pendingReady){ setStep(6,'Click <strong>Add Row</strong> to log this trial.', true); return; }
+    setStep(7,'Adjust the valve and repeat for another trial.');
+  }
+
+  // ===== pump =====
+  pumpBtn.addEventListener('click', ()=>{
+    pumpOn=!pumpOn;
+    pumpBtn.textContent = pumpOn ? 'ON' : 'OFF';
+    pumpBtn.classList.toggle('on', pumpOn);
+    pumpNote.textContent = pumpOn ? 'motor running' : 'click to energize';
+    valveSlider.disabled=!pumpOn;
+    if(!pumpOn){
+      valveSlider.value=0; valvePct=0; updateValveUI();
+      drainClosed=false;
+      resetStopwatch();
+    }
+    updateDrainUI();
+    updateManometer();
+    updateFlowAnim();
+    refreshStep();
+  });
+
+  // ===== valve =====
+  function updateValveUI(){
+    valvePctLabel.textContent=valvePct+'%';
+    valveSlider.style.setProperty('--fill', valvePct+'%');
+  }
+  valveSlider.addEventListener('input', ()=>{
+    valvePct=Number(valveSlider.value);
+    updateValveUI();
+    updateManometer();
+    updateFlowAnim();
+    refreshStep();
+  });
+
+  // ===== physics =====
+  function computeCdTrue(pct){ return 0.94+0.03*(pct/100); }
+  function currentQtrue(){ return pumpOn ? (valvePct/100)*Q_MAX : 0; }
+  function computeHm(pct){
+    if(pct<=0) return 0;
+    const Qtrue=(pct/100)*Q_MAX;
+    const cdTrue=computeCdTrue(pct);
+    const Qth=Qtrue/cdTrue;
+    const hWater=Math.pow(Qth/K,2)/(2*g);
+    return hWater/SG_FACTOR;
+  }
+  function updateManometer(){
+    const hm = pumpOn ? computeHm(valvePct) : 0;
+    x1 = BASELINE + hm/2;
+    x2 = BASELINE - hm/2;
+
+    const SCALE=5; // px per cm
+    const bendY=282;
+    const yL = bendY - x1*SCALE;
+    const yR = bendY - x2*SCALE;
+    liqLeft.setAttribute('y', yL); liqLeft.setAttribute('height', Math.max(0,bendY-yL));
+    liqRight.setAttribute('y', yR); liqRight.setAttribute('height', Math.max(0,bendY-yR));
+    tickLeft.setAttribute('y1', yL); tickLeft.setAttribute('y2', yL);
+    tickRight.setAttribute('y1', yR); tickRight.setAttribute('y2', yR);
+
+    const midY = (yL+yR)/2;
+    hmArrowLine.setAttribute('y1', Math.min(yL,yR));
+    hmArrowLine.setAttribute('y2', Math.max(yL,yR));
+    hmArrowLabel.setAttribute('y', midY+3);
+
+    liveHm.innerHTML = hm.toFixed(1)+'<span style="font-size:0.6rem;"> cm</span>';
+    hmOverlay.textContent = hm.toFixed(1);
+    liveQtrue.innerHTML = Math.round(currentQtrue())+'<span style="font-size:0.6rem;"> cm³/s</span>';
+  }
+
+  function updateFlowAnim(){
+    const active = pumpOn && valvePct>0;
+    [flowUp, flowThroat, flowDown].forEach(g2=>g2.style.opacity = active ? '' : '0.15');
+    if(!active){ [flowUp, flowThroat, flowDown].forEach(g2=>g2.style.animation='none'); return; }
+    const speedFactor = valvePct/100;
+    const baseDur = 2.2 - speedFactor*1.7;
+    const throatDur = Math.max(0.18, baseDur/2.2);
+    flowUp.style.animation = `flowmove ${baseDur}s linear infinite`;
+    flowDown.style.animation = `flowmove ${baseDur}s linear infinite`;
+    flowThroat.style.animation = `flowmove ${throatDur}s linear infinite`;
+  }
+  const styleTag=document.createElement('style');
+  styleTag.textContent='@keyframes flowmove{to{stroke-dashoffset:-32;}}';
+  document.head.appendChild(styleTag);
+
+  // ===== drain / tank =====
+  function updateDrainUI(){
+    drainBtn.textContent = drainClosed ? 'CLOSED' : 'OPEN';
+    drainBtn.classList.toggle('on', drainClosed);
+    drainBtn.disabled = !pumpOn;
+    startBtn.disabled = !drainClosed || running || !pumpOn || valvePct===0;
+  }
+  drainBtn.addEventListener('click', ()=>{
+    if(!pumpOn) return;
+    drainClosed=!drainClosed;
+    updateDrainUI();
+    refreshStep();
+  });
+
+  // ===== stopwatch (auto-stop at +2cm rise) =====
+  function resetStopwatch(){
+    running=false; elapsed=0; pendingReady=false; lastT=0;
+    swDisplay.textContent=fmtTime(0);
+    tX1.textContent='—'; tX2.textContent='—'; tHead.textContent='—';
+    startBtn.textContent='▶ Start';
+    startBtn.disabled = !drainClosed || !pumpOn || valvePct===0;
+    resetBtn.disabled=true; addRowBtn.disabled=true;
+  }
+  startBtn.addEventListener('click', ()=>{
+    if(!drainClosed){ flash(telemetryMsg,'Close the drain valve first.','warn'); return; }
+    running=true; startTime=performance.now(); startLevel=tankLevel; elapsed=0; pendingReady=false;
+    startBtn.textContent='⏱ Timing…'; startBtn.disabled=true; resetBtn.disabled=false; addRowBtn.disabled=true;
+    refreshStep();
+  });
+  resetBtn.addEventListener('click', ()=>{ resetStopwatch(); refreshStep(); });
+
+  // ===== add row =====
+  addRowBtn.addEventListener('click', ()=>{
+    if(!pendingReady) return;
+    const hm=x1-x2;
+    const hWaterCm = hm*SG_FACTOR;
+    const Qth = K*Math.sqrt(2*g*Math.max(hWaterCm,0.0001));
+    const Qact = A_TANK*RISE_TARGET/lastT;
+    const Cd = Qact/Qth;
+    records.push({
+      n:records.length+1, x1:x1.toFixed(1), x2:x2.toFixed(1), x:hm.toFixed(1),
+      head:(hWaterCm/100).toFixed(4), t:lastT.toFixed(2),
+      qact:Qact.toFixed(1), qth:Qth.toFixed(1), cd:Cd.toFixed(3)
+    });
+    renderTable();
+    flash(telemetryMsg,'Row added. Drain re-open recommended for next trial.','ok');
+    drainClosed=false; updateDrainUI();
+    resetStopwatch();
+    refreshStep();
+  });
+
+  // ===== table =====
+  function renderTable(){
+    if(records.length===0){
+      obsBody.innerHTML='<tr class="empty-row"><td colspan="10">No trials logged yet — run the stopwatch and click "Add Row".</td></tr>';
+      obsFoot.style.display='none'; return;
+    }
+    obsBody.innerHTML = records.map((r,i)=>`
+      <tr data-idx="${i}">
+        <td>${r.n}</td>
+        <td class="c-x1">${r.x1}</td>
+        <td class="c-x2">${r.x2}</td>
+        <td>${r.x}</td>
+        <td>${r.head}</td>
+        <td class="c-t">${r.t}</td>
+        <td>${r.qact}</td>
+        <td>${r.qth}</td>
+        <td>${r.cd}</td>
+        <td><div class="row-actions">
+          <button class="mini-btn edit-btn" title="Edit">✎</button>
+          <button class="mini-btn del del-btn" title="Delete">✕</button>
+        </div></td>
+      </tr>`).join('');
+    const avg=records.reduce((s,r)=>s+Number(r.cd),0)/records.length;
+    avgCd.textContent=avg.toFixed(3);
+    obsFoot.style.display='table-row-group';
+
+    obsBody.querySelectorAll('.del-btn').forEach(btn=>btn.addEventListener('click', e=>{
+      const tr=e.target.closest('tr'); const idx=Number(tr.dataset.idx);
+      records.splice(idx,1); records.forEach((r,i)=>r.n=i+1); renderTable();
+    }));
+    obsBody.querySelectorAll('.edit-btn').forEach(btn=>btn.addEventListener('click', e=>{
+      const tr=e.target.closest('tr'); const idx=Number(tr.dataset.idx); const r=records[idx];
+      if(btn.dataset.editing==='1'){
+        const nx1=Number(tr.querySelector('.c-x1 input').value);
+        const nx2=Number(tr.querySelector('.c-x2 input').value);
+        const nt=Number(tr.querySelector('.c-t input').value);
+        r.x1=nx1.toFixed(1); r.x2=nx2.toFixed(1); const nx=nx1-nx2; r.x=nx.toFixed(1);
+        const hWaterCm=nx*SG_FACTOR; r.head=(hWaterCm/100).toFixed(4);
+        const Qth=K*Math.sqrt(2*g*Math.max(hWaterCm,0.0001));
+        const Qact=A_TANK*RISE_TARGET/nt;
+        r.t=nt.toFixed(2); r.qth=Qth.toFixed(1); r.qact=Qact.toFixed(1); r.cd=(Qact/Qth).toFixed(3);
+        renderTable();
+      } else {
+        tr.querySelector('.c-x1').innerHTML=`<input class="cell-input" value="${r.x1}">`;
+        tr.querySelector('.c-x2').innerHTML=`<input class="cell-input" value="${r.x2}">`;
+        tr.querySelector('.c-t').innerHTML=`<input class="cell-input" value="${r.t}">`;
+        btn.textContent='✓'; btn.dataset.editing='1';
+      }
+    }));
+  }
+  function tableAsCSV(){
+    const header=['Trial','x1(cm)','x2(cm)','x(cm)','Head h(m H2O)','t for 2cm rise(s)','Q_actual(cm3/s)','Q_theoretical(cm3/s)','Cd'];
+    const rows=records.map(r=>[r.n,r.x1,r.x2,r.x,r.head,r.t,r.qact,r.qth,r.cd]);
+    return [header.join(','), ...rows.map(r=>r.join(','))].join('\n');
+  }
+  downloadBtn.addEventListener('click', ()=>{
+    if(records.length===0){ flash(telemetryMsg,'No data to export yet.','warn'); return; }
+    const blob=new Blob([tableAsCSV()], {type:'text/csv'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download='venturimeter_observations.csv'; a.click();
+    URL.revokeObjectURL(url);
+  });
+  copyBtn.addEventListener('click', ()=>{
+    if(records.length===0){ flash(telemetryMsg,'No data to copy yet.','warn'); return; }
+    navigator.clipboard.writeText(tableAsCSV()).then(()=>flash(telemetryMsg,'Table copied to clipboard.','ok'));
+  });
+  clearTableBtn.addEventListener('click', ()=>{ records=[]; renderTable(); });
+
+  // ===== main tick (10 Hz) =====
+  setInterval(()=>{
+    if(pumpOn && drainClosed && valvePct>0){
+      const rate=currentQtrue()/A_TANK;
+      tankLevel=Math.min(GAUGE_MAX-0.2, tankLevel+rate*0.1);
+    } else if(!drainClosed && tankLevel>0){
+      tankLevel=Math.max(0, tankLevel-4*0.1);
+    }
+    const pxPerCm=198/30;
+    const hpx=tankLevel*pxPerCm;
+    tankWaterFill.setAttribute('y', 220-hpx);
+    tankWaterFill.setAttribute('height', hpx);
+    liveLevel.textContent=tankLevel.toFixed(1);
+
+    if(running){
+      elapsed=(performance.now()-startTime)/1000;
+      swDisplay.textContent=fmtTime(elapsed);
+      if(tankLevel-startLevel>=RISE_TARGET){
+        running=false; pendingReady=true; lastT=elapsed;
+        tX1.textContent=x1.toFixed(1); tX2.textContent=x2.toFixed(1); tHead.textContent=((x1-x2)*SG_FACTOR/100).toFixed(4);
+        startBtn.textContent='✓ Complete';
+        addRowBtn.disabled=false;
+        flash(telemetryMsg,'2 cm rise reached — click "Add Row" to log this trial.','ok');
+        refreshStep();
+      }
+    }
+    if(pumpOn && valvePct>0) updateManometer();
+  }, 100);
+
+  // ===== init =====
+  updateValveUI(); updateManometer(); updateFlowAnim(); updateDrainUI(); resetStopwatch(); renderTable(); refreshStep();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* Formula page: keep formula boxes comfortably readable on narrow screens. */
+@media (max-width: 480px) {
+  .formula-box { font-size: 0.85rem; padding: 14px; }
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim & Theory — Venturimeter | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/theme.css">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brandblock">
+      <div class="brand-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 9C3 9 6 6 12 6C18 6 21 9 21 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M3 12C3 12 6 15 12 15C18 15 21 12 21 12" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+        <path d="M3 15.5C3 15.5 6 18 12 18C18 18 21 15.5 21 15.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.3"/>
+      </svg></div>
+      <div>
+        <div class="eyebrow">Virtual Fluid Laboratory</div>
+        <h1>Venturimeter Experiment</h1>
+        <div class="subtitle">Bernoulli's principle applied to a converging-diverging pipe</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <a href="../../Simulation/html/index.html" class="btn btn-primary">▶ Open Simulation</a>
+    </div>
+  </header>
+
+  <nav class="tabnav">
+      <a href="../../Home/html/index.html" class="tab-home"><span class="num">00</span>Overview</a>
+      <a href="../../Theory/html/index.html" class="tab-theory active"><span class="num">01</span>Aim & Theory</a>
+      <a href="../../Formula/html/index.html" class="tab-formula"><span class="num">02</span>Formula</a>
+      <a href="../../Setup/html/index.html" class="tab-setup"><span class="num">03</span>Setup</a>
+      <a href="../../Procedure/html/index.html" class="tab-procedure"><span class="num">04</span>Procedure</a>
+      <a href="../../Observation/html/index.html" class="tab-observation"><span class="num">05</span>Observation</a>
+      <a href="../../Simulation/html/index.html" class="tab-simulation"><span class="num">06</span>Simulation</a>
+  </nav>
+
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>Aim</h2></div>
+    <div class="card-body">
+      <p>To determine the Coefficient of Discharge (C<sub>d</sub>) of a Venturimeter for measuring fluid flow rate through a closed pipe.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>Theory</h2></div>
+    <div class="card-body">
+      <p>A Venturimeter is a flow-measuring device based on <b>Bernoulli's Principle</b>, which states that for an incompressible, non-viscous, steady fluid flow, the total mechanical energy along a streamline remains constant.</p>
+      <p>When a fluid passes through a converging section, its velocity increases at the expense of its static pressure head. By measuring the differential pressure head between the inlet (pipe) and the narrow throat section using a differential manometer, the theoretical discharge can be determined.</p>
+
+      <h3 style="font-size:0.95rem; margin-top:22px;">Key structural sections</h3>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="lab">Converging cone</div>
+          <div class="val" style="font-size:0.95rem;">20°–22°</div>
+          <div class="hint" style="margin-top:4px; color:#bfe4f7;">Fluid accelerates smoothly with minimal energy loss.</div>
+        </div>
+        <div class="spec-item">
+          <div class="lab">Throat (β = d₂/d₁)</div>
+          <div class="val" style="font-size:0.95rem;">0.3 – 0.5</div>
+          <div class="hint" style="margin-top:4px; color:#bfe4f7;">Narrow cylindrical section of constant diameter d₂.</div>
+        </div>
+        <div class="spec-item">
+          <div class="lab">Diverging cone</div>
+          <div class="val" style="font-size:0.95rem;">5°–7°</div>
+          <div class="hint" style="margin-top:4px; color:#bfe4f7;">Kept small to avoid boundary-layer separation and eddy losses.</div>
+        </div>
+      </div>
+
+      <p style="margin-top:18px;">Due to friction, boundary-layer resistance, and minor turbulent losses between the inlet and throat, the actual flow rate (Q<sub>act</sub>) is always slightly less than the theoretical flow rate (Q<sub>th</sub>). The ratio of actual to theoretical discharge is the Coefficient of Discharge:</p>
+
+      <div class="formula-box">C<sub>d</sub> = Q<sub>exp</sub> / Q<sub>ideal</sub></div>
+
+      <p class="hint">For a well-designed Venturimeter, C<sub>d</sub> typically ranges between <b>0.95 and 0.98</b>.</p>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <span></span>
+    <a class="btn btn-primary" href="../../Formula/html/index.html">Next: Formula &amp; Calculation →</a>
+  </div>
+
+
+</div>
+<script src="../../assets/js/nav.js"></script>
+<script src="../js/script.js"></script>
+
+</body>
+</html>

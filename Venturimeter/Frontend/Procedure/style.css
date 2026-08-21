@@ -1,0 +1,3 @@
+/* Procedure page: distinguish the two step lists slightly beyond the
+   shared .steps styling (physical rig vs. simulation controls). */
+.card-head h2 .hint{ font-size:0.7rem; font-weight:400; margin-left:6px; }

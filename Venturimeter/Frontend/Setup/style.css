@@ -1,0 +1,8 @@
+/* Setup page: the schematic diagram and its labels. */
+.diagram-wrap{
+  margin-top:16px; background:#f7fcff; border:1px solid var(--line);
+  border-radius:12px; padding:16px;
+}
+.setup-diagram{ width:100%; height:auto; display:block; }
+.dlabel{ font-family:var(--font-mono); font-size:12px; fill:var(--navy); }
+.dlabel.small{ font-size:10px; fill:var(--muted); }

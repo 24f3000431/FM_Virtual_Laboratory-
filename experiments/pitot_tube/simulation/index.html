@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitot Tube — Interactive Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../shared/css/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brandblock">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+          <path d="M4 12h16M12 4v8h-4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Fluid Mechanics Lab · Digital Simulation</div>
+        <h1>Pitot Tube Test Rig</h1>
+        <div class="subtitle">Measurement of fluid velocity using stagnation pressure and determination of Φ</div>
+      </div>
+    </div>
+    <div class="eyebrow">4 Selectable Arrangements · Target Rise = 10 cm</div>
+  </header>
+
+  <div class="status-strip" id="statusStrip">
+    <span class="step-badge" id="stepBadge">OFF</span>
+    <span id="stepText">Switch <strong>Main Power</strong> ON to energize the Pitot Tube rig.</span>
+  </div>
+
+  <!-- ===== REGION A & B ===== -->
+  <div class="sim-grid">
+
+    <!-- REGION A: APPARATUS VISUALIZATION -->
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="num">A</span> Apparatus Visualization</h2>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="scaleToggleBtn">Hide Scale</button>
+          <button class="btn btn-sm" id="checkRefBtn" disabled>Check Reference</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="apparatus-stage">
+          <svg class="apparatus-svg" id="apparatusSvg"></svg>
+        </div>
+        <div class="note-bar" id="arrDescBox"></div>
+        <div class="note-bar" id="refReadout" style="min-height:18px; color:var(--sky-dark); font-family:var(--font-mono);"></div>
+        <div class="note-bar">
+          <b>Educational Model Note:</b> Pitot probe measures local velocity at its tip (modeled via 1/7th power-law profile), whereas collecting tank determines bulk average velocity V<sub>a</sub> = Q<sub>a</sub>/a. Reference Φ = 0.98 is a configurable simulation assumption.
+        </div>
+      </div>
+    </div>
+
+    <!-- REGION B: CONTROL PANEL -->
+    <div class="ctrl-stack">
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B1</span> Arrangement, Manometer &amp; Flow</h2></div>
+        <div class="card-body">
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Pitot Tube Arrangement</span></div>
+            <select class="input-inline" id="arrSelect">
+              <option value="arr1">1. Pitot Tube + Vertical Piezometer</option>
+              <option value="arr2">2. Pitot Connected with Piezometer</option>
+              <option value="arr3">3. Pitot + Piezometer + Diff. U-Tube</option>
+              <option value="arr4" selected>4. Concentric Pitot-Static Tube (Default)</option>
+            </select>
+          </div>
+          <div class="prop-row">
+            <div>
+              <div class="ctrl-title"><span>Manometer Type</span></div>
+              <select class="input-inline" id="manoTypeSelect">
+                <option value="heavy_utube" selected>Heavy U-Tube (Hg)</option>
+                <option value="inverted_utube">Inverted U-Tube (Light)</option>
+                <option value="direct_piezometer">Direct Piezometer</option>
+              </select>
+            </div>
+            <div>
+              <div class="ctrl-title"><span>Manometer SG (Sₘ)</span></div>
+              <input type="number" class="input-inline" id="smInput" value="13.6" step="0.1" min="0.5" max="15">
+            </div>
+          </div>
+          <div class="note-bar" id="activeEqDisp" style="font-family:var(--font-mono); color:var(--navy);"></div>
+
+          <div class="ctrl-group toggle-pair" style="margin-top:10px;">
+            <div class="toggle-box"><span>Main Power</span><button class="switch-btn" id="powerBtn">OFF</button></div>
+            <div class="toggle-box"><span>Pump</span><button class="switch-btn" id="pumpBtn" disabled>OFF</button></div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Flow-Control Valve</span><b id="valveVal">0%</b></div>
+            <input type="range" class="hud-slider" id="flowSlider" style="display:none;"><input type="range" class="hud-slider" id="valveSlider" min="0" max="100" value="0" disabled>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Adjustable Pitot Probe Position</span><b id="probeVal">r/R = 0.00</b></div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="range" class="hud-slider" id="probeSlider" min="-85" max="85" value="0">
+              <button class="btn btn-sm" id="resetProbeBtn">Center</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B2</span> Manual Pressure Reading</h2></div>
+        <div class="card-body">
+          <div class="prop-row">
+            <div><div class="ctrl-title"><span>h₁ / H_total (cm)</span></div><input type="number" class="input-inline" id="h1Input" step="0.1" placeholder="16.5"></div>
+            <div><div class="ctrl-title"><span>h₂ / H_static (cm)</span></div><input type="number" class="input-inline" id="h2Input" step="0.1" placeholder="13.5"></div>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn btn-primary btn-sm" id="recordPressBtn">Record Readings</button>
+          </div>
+          <div class="note-bar" id="pressCalcDisp">Enter h₁ &amp; h₂ from the scale and click Record Readings.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><span class="num">B3</span> Collecting Tank &amp; Stopwatch</h2>
+          <button class="btn btn-sm" id="resetDefaultsBtn">Reset Defaults</button>
+        </div>
+        <div class="card-body">
+          <div class="meas-readout-row">
+            <div class="lcd-chip"><div class="lab">Stopwatch</div><div class="val" id="swDisplay">0.0 s</div></div>
+            <div class="lcd-chip"><div class="lab">Tank Rise</div><div class="val" id="riseDisp">0.00 cm</div></div>
+            <div class="lcd-chip"><div class="lab">Initial Lvl</div><div class="val" id="initLvlDisp">0.0 cm</div></div>
+            <div class="lcd-chip"><div class="lab">Final Lvl</div><div class="val" id="finalLvlDisp">0.0 cm</div></div>
+          </div>
+          <div class="prop-row" style="margin-bottom:8px;">
+            <div><div class="ctrl-title"><span>Pipe Dia. d (m)</span></div><input type="number" class="input-inline" id="diaInput" value="0.025" step="0.005" min="0.01" max="0.10"></div>
+            <div><div class="ctrl-title"><span>Tank Area Aₜ (m²)</span></div><input type="number" class="input-inline" id="tankAreaInput" value="0.09" step="0.01" min="0.02" max="1.0"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="startBtn" disabled>▶ Start Collection</button>
+            <button class="btn btn-sm" id="stopBtn" disabled>■ Stop</button>
+            <button class="btn btn-sm" id="resetMeasBtn" disabled>↺ Reset</button>
+            <button class="btn btn-success btn-sm" id="saveObsBtn" disabled>💾 Save Observation</button>
+          </div>
+          <div class="msg-inline" id="measMsg"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== REGION C: LIVE CALCULATION DASHBOARD ===== -->
+  <div class="card sim-section">
+    <div class="card-head"><h2><span class="num">C</span> Live Calculation Dashboard</h2></div>
+    <div class="card-body">
+      <div class="results-grid">
+        <div class="res-tile"><div class="lab">Arrangement</div><div class="val" style="font-size:0.86rem;" id="dashArr">—</div></div>
+        <div class="res-tile"><div class="lab">Pipe Area (a)</div><div class="val" id="dashArea">—</div></div>
+        <div class="res-tile"><div class="lab">Probe Position</div><div class="val" style="font-size:0.86rem;" id="dashProbe">—</div></div>
+        <div class="res-tile"><div class="lab">Reading Diff (x)</div><div class="val" id="dashX">—</div></div>
+        <div class="res-tile"><div class="lab">Velocity Head (h)</div><div class="val" id="dashH">—</div></div>
+        <div class="res-tile"><div class="lab">V_th = √(2gh)</div><div class="val" id="dashVth">—</div></div>
+        <div class="res-tile"><div class="lab">Discharge (Qₐ)</div><div class="val" id="dashQa">—</div></div>
+        <div class="res-tile"><div class="lab">Actual Vel (Vₐ)</div><div class="val" id="dashVa">—</div></div>
+        <div class="res-tile"><div class="lab">Coeff (Φ = Vₐ/V_th)</div><div class="val" id="dashPhi">—</div></div>
+      </div>
+      <div class="breakdown-box" id="calcBreakdown"></div>
+    </div>
+  </div>
+
+  <!-- ===== GRAPHS & REGRESSION ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">D</span> Experimental Analysis Graphs &amp; Regression</h2>
+      <span class="hint" id="graphPhiDisp" style="font-weight:700; color:var(--sky-dark);">Φ_graph: —</span>
+    </div>
+    <div class="card-body">
+      <div class="charts-grid">
+        <div class="chart-box"><h3>1. V<sub>a</sub> vs. √h (Slope → Φ<sub>graph</sub>)</h3><svg class="chart-svg" id="gVaVsSqrtH"></svg></div>
+        <div class="chart-box"><h3>2. V<sub>a</sub> vs. V<sub>th</sub></h3><svg class="chart-svg" id="gVaVsVth"></svg></div>
+        <div class="chart-box"><h3>3. Φ vs. Discharge Q<sub>a</sub></h3><svg class="chart-svg" id="gPhiVsQa"></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OBSERVATION TABLE ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">E</span> Observation Table — <span id="avgPhiDisp" style="color:var(--sky-dark); font-size:0.85rem;">Avg Φ: —</span></h2>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn btn-sm" id="clearAllBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial</th><th>Arr.</th><th>h₁ (cm)</th><th>h₂ (cm)</th><th>h (cm)</th>
+              <th>V<sub>th</sub> (cm/s)</th><th>Time (s)</th><th>Q<sub>a</sub> (cm³/s)</th><th>V<sub>a</sub> (cm/s)</th><th>Φ</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="obsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="physics.js"></script>
+<script src="measurement.js"></script>
+<script src="observations.js"></script>
+<script src="charts.js"></script>
+<script src="controls.js"></script>
+<script src="apparatus.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

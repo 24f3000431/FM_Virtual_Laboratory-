@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula &amp; Calculation — Reynolds Apparatus | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Reynolds Apparatus Experiment" data-subtitle="Visualizing laminar, transitional and turbulent flow through a pipe." data-tab="Formula" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>A. Volumetric Discharge (Q) &amp; Unit Conversion</h2></div>
+    <div class="card-body">
+      <div class="formula-box">Q = V / t</div>
+      <ul class="defs">
+        <li><b>Q</b> = volumetric discharge (m³/s)</li>
+        <li><b>V</b> = collected water volume in SI units (m³)</li>
+        <li><b>t</b> = collection time recorded on stopwatch (s)</li>
+      </ul>
+      <p class="hint" style="margin-top:10px;"><b>Unit conversions:</b> 1 litre (L) = 0.001 m³ = 10⁻³ m³ &nbsp;|&nbsp; 1 millilitre (mL) = 10⁻⁶ m³.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>B &amp; C. Pipe Area (A) and Mean Velocity (v)</h2></div>
+    <div class="card-body">
+      <div class="formula-box">A = (π · D²) / 4 &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; v = Q / A</div>
+      <ul class="defs">
+        <li><b>D</b> = internal diameter of the glass pipe (default 0.01 m = 10 mm)</li>
+        <li><b>A</b> = cross-sectional area of the pipe (m²)</li>
+        <li><b>v</b> = mean flow velocity (m/s)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>D. Reynolds Number (Re) &amp; Classification</h2></div>
+    <div class="card-body">
+      <div class="formula-box">Re = (ρ · v · D) / μ &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; Re = (v · D) / ν</div>
+      <ul class="defs">
+        <li><b>ρ</b> = fluid density (kg/m³, ≈ 998.2 kg/m³ for water at 20 °C)</li>
+        <li><b>μ</b> = dynamic viscosity (Pa·s, ≈ 1.002 × 10⁻³ Pa·s for water at 20 °C)</li>
+        <li><b>ν</b> = μ / ρ = kinematic viscosity (m²/s, ≈ 1.004 × 10⁻⁶ m²/s at 20 °C)</li>
+      </ul>
+
+      <h3 style="font-size:0.95rem; margin-top:18px;">Flow Regime Classification</h3>
+      <svg viewBox="0 0 600 72" style="width:100%; height:auto; display:block; margin:10px 0;">
+        <rect x="10" y="16" width="190" height="24" rx="4" fill="#dcfce7" stroke="#15803d"/>
+        <text x="105" y="32" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#15803d">Laminar (Re &lt; 2300)</text>
+        <rect x="205" y="16" width="180" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/>
+        <text x="295" y="32" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#b45309">Transitional (2300–4000)</text>
+        <rect x="390" y="16" width="200" height="24" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="490" y="32" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#dc2626">Turbulent (Re &gt; 4000)</text>
+        <text x="202" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5b7285">2300</text>
+        <text x="387" y="58" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5b7285">4000</text>
+      </svg>
+      <p class="hint"><b>Reference note:</b> The thresholds Re &lt; 2300, 2300 ≤ Re ≤ 4000, and Re &gt; 4000 are conventional engineering reference criteria for internal pipe flow—not explicit numerical limits printed in the IIT Patna manual.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>G. Worked Calculation Example (D = 10 mm, Water at 20 °C)</h2></div>
+    <div class="card-body">
+      <p>Suppose <b>V = 250 mL</b> of water is collected in <b>t = 20.0 s</b> through the <b>D = 0.01 m</b> glass tube at <b>20 °C</b> (ρ = 998.2 kg/m³, μ = 1.002 × 10⁻³ Pa·s):</p>
+      <ul class="defs">
+        <li><b>Step 1 (Volume)</b> V = 250 mL × 10⁻⁶ m³/mL = <b>2.50 × 10⁻⁴ m³</b></li>
+        <li><b>Step 2 (Discharge)</b> Q = V / t = (2.50 × 10⁻⁴) / 20.0 = <b>1.25 × 10⁻⁵ m³/s</b></li>
+        <li><b>Step 3 (Pipe Area)</b> A = π × (0.01)² / 4 = <b>7.854 × 10⁻⁵ m²</b></li>
+        <li><b>Step 4 (Mean Velocity)</b> v = Q / A = (1.25 × 10⁻⁵) / (7.854 × 10⁻⁵) = <b>0.1592 m/s</b></li>
+        <li><b>Step 5 (Reynolds No.)</b> Re = (998.2 × 0.1592 × 0.01) / (1.002 × 10⁻³) ≈ <b>1586 → Laminar Flow</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Theory/html/index.html">← Back: Aim &amp; Theory</a>
+    <a class="btn btn-primary" href="../../Setup/html/index.html">Next: Setup →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

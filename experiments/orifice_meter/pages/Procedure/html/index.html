@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procedure — Orifice Meter | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Orifice Meter Experiment" data-subtitle="Flow measurement using differential pressure and determination of coefficient of discharge." data-tab="Procedure" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">04</span>Physical Laboratory Procedure <span class="hint">(GLOBAL LUMINOUS Manual)</span></h2></div>
+    <div class="card-body">
+      <ol class="steps">
+        <li>Record inlet pipe diameter d₁, orifice diameter d₂, and densities/specific gravities of manometer and flowing fluids.</li>
+        <li>Open the regulating valve and establish steady-state flow.</li>
+        <li>Note the mercury interface readings h₁ and h₂ in the two limbs of the U-tube manometer.</li>
+        <li>Note the initial water level in the measuring tank.</li>
+        <li>Collect water in the measuring tank for a measured time interval using a stopwatch.</li>
+        <li>Note the final water level in the measuring tank.</li>
+        <li>Calculate actual discharge Q<sub>act</sub> = A<sub>t</sub> · Δy / t.</li>
+        <li>Calculate theoretical discharge Q<sub>th</sub> from the differential head H.</li>
+        <li>Calculate C<sub>d</sub> = Q<sub>act</sub> / Q<sub>th</sub>.</li>
+        <li>Vary the flow rate using the regulating valve and repeat observations.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">04</span>Virtual Experiment Procedure</h2></div>
+    <div class="card-body">
+      <ol class="steps sim">
+        <li>Switch <b>Main Power</b> ON, then switch the <b>Pump</b> ON.</li>
+        <li>Open the <b>Regulating Valve</b> to set a steady flow rate.</li>
+        <li>Observe the differential mercury U-tube manometer and read both interface levels (h₁ and h₂) on the graduated scale.</li>
+        <li>Enter <b>h₁</b> and <b>h₂</b>, then click <b>Record Readings</b> (you can also click Calculate R and Calculate H).</li>
+        <li>Note the initial tank level, click <b>Start</b> on the stopwatch, collect water, and click <b>Stop</b>.</li>
+        <li>Click <b>Save Observation</b> to compute Q<sub>act</sub>, Q<sub>th</sub>, and C<sub>d</sub> and add the trial to your table and graphs.</li>
+        <li>Repeat at several valve openings to compare C<sub>d</sub> across flow rates.</li>
+      </ol>
+      <a class="btn btn-primary" style="margin-top:6px;" href="../../Simulation/html/index.html">▶ Try it in the Simulation</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">04</span>Precautions</h2></div>
+    <div class="card-body">
+      <ul class="defs">
+        <li><b>Steady flow</b> Establish steady flow before taking manometer or tank readings.</li>
+        <li><b>Parallax error</b> Read the mercury interface and tank gauge at eye level to avoid parallax error.</li>
+        <li><b>Air-free lines</b> Ensure pressure connections to the U-tube manometer are free from trapped air bubbles.</li>
+        <li><b>Consistent timing</b> Use a consistent, sufficiently long collection interval to minimize stopwatch reaction error.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Setup/html/index.html">← Back: Setup</a>
+    <a class="btn btn-primary" href="../../Observation/html/index.html">Next: Observation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

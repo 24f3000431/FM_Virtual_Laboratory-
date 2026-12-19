@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula — Bernoulli's Theorem | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Bernoulli's Theorem Experiment" data-subtitle="Verification of conservation of mechanical energy in flowing fluid." data-tab="Formula" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>A, B &amp; C. Measuring Tank Discharge (Q)</h2></div>
+    <div class="card-body">
+      <div class="formula-box">A<sub>t</sub> = 0.5 × 0.4 = 0.20 m² &nbsp;|&nbsp; V = A<sub>t</sub> · Δy = 0.20 × 0.10 = 0.020 m³ (20 L) &nbsp;|&nbsp; Q = V / t</div>
+      <ul class="defs">
+        <li><b>A<sub>t</sub></b> = cross-sectional area of measuring tank = 0.20 m²</li>
+        <li><b>Δy</b> = prescribed water-level rise = 100 mm = 0.10 m</li>
+        <li><b>t</b> = stopwatch time recorded for rise Δy (s)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>D – K. Local Area, Velocity &amp; Energy Heads</h2></div>
+    <div class="card-body">
+      <div class="formula-box">A<sub>i</sub> = b · y<sub>i</sub> &nbsp;|&nbsp; v<sub>i</sub> = Q / A<sub>i</sub> &nbsp;|&nbsp; H<sub>i</sub> = P<sub>i</sub>/(ρg) + v<sub>i</sub>²/(2g) + z<sub>i</sub></div>
+      <ul class="defs">
+        <li><b>b</b> = channel width = 0.05 m (manual spec); <b>y<sub>i</sub></b> = local channel height at station <i>i</i> (m)</li>
+        <li><b>Continuity</b> Q = A₁v₁ = A₂v₂ = … = A₁₁v₁₁</li>
+        <li><b>h<sub>p,i</sub></b> = P<sub>i</sub>/(ρg) (m) &nbsp;|&nbsp; <b>h<sub>v,i</sub></b> = v<sub>i</sub>²/(2g) (m) &nbsp;|&nbsp; <b>h<sub>z,i</sub></b> = z<sub>i</sub> (m)</li>
+      </ul>
+
+      <div style="background:var(--amber-bg); color:var(--amber); border-radius:10px; padding:12px 14px; margin-top:14px; font-size:0.86rem;">
+        <b>Important Source-Table Distinction:</b> The printed manual's observation table lists <code>P/w − V²/(2g)</code> in its final column. Scientifically, total mechanical head is the <b>sum</b> <code>P/(ρg) + v²/(2g) + z</code>. Our experiment preserves the printed expression only as a separate reference column while calculating true Bernoulli total head by addition.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>Illustrative Worked Example (Hypothetical Values)</h2></div>
+    <div class="card-body">
+      <p class="hint" style="margin-bottom:10px;">Note: Local channel height and pressure head below are hypothetical illustrative numbers, not actual experimental observations.</p>
+      <ul class="defs">
+        <li><b>Given</b> b = 0.05 m (manual), assumed y₆ = 0.020 m, datum z₆ = 0.150 m, sample time t = 16.0 s for Δy = 0.10 m.</li>
+        <li><b>Discharge</b> Q = (0.20 × 0.10) / 16.0 = <b>1.25 × 10⁻³ m³/s</b> (1.25 L/s)</li>
+        <li><b>Area &amp; Velocity</b> A₆ = 0.05 × 0.020 = <b>0.0010 m²</b> → v₆ = 0.00125 / 0.0010 = <b>1.25 m/s</b></li>
+        <li><b>Velocity Head</b> h<sub>v,6</sub> = (1.25)² / (2 × 9.81) = <b>0.0796 m</b></li>
+        <li><b>Total Head</b> With sample pressure head h<sub>p,6</sub> = 0.1304 m: H₆ = 0.1304 + 0.0796 + 0.1500 = <b>0.3600 m</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Theory/html/index.html">← Back: Aim &amp; Theory</a>
+    <a class="btn btn-primary" href="../../Setup/html/index.html">Next: Setup →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

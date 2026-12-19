@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — Pitot Tube | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Pitot Tube Experiment" data-subtitle="Measurement of fluid velocity using stagnation pressure and determination of coefficient of velocity." data-tab="Overview" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Experiment Overview</h2></div>
+    <div class="card-body">
+      <p><b>Aim:</b> To determine the coefficient of velocity (Φ) of a Pitot tube.</p>
+      <p>A <b>Pitot tube</b> measures local fluid velocity at a point in a flowing stream by converting kinetic energy into pressure energy at a stagnation point. When fluid enters an opening facing directly upstream, its velocity drops to zero and pressure rises to <b>stagnation pressure</b> ($p_0$). Comparing stagnation pressure with <b>static pressure</b> ($p$) gives the velocity head $h = V^2/(2g)$, so ideally $V = \sqrt{2gh}$.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="lab">Static Pressure (p)</div><div class="val">Undisturbed Flow</div></div>
+        <div class="spec-item"><div class="lab">Stagnation Pressure (p₀)</div><div class="val">p + ½ρV²</div></div>
+        <div class="spec-item"><div class="lab">Dynamic Pressure</div><div class="val">p₀ − p = ½ρV²</div></div>
+        <div class="spec-item"><div class="lab">Velocity Head (h)</div><div class="val">V² / (2g)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Four Selectable Measurement Arrangements</h2></div>
+    <div class="card-body">
+      <div class="exp-grid">
+        <div class="exp-card" style="cursor:default;"><span class="tag">Arrangement 1</span><h3>Pitot + Vertical Piezometer</h3><p>Pitot measures total head (H<sub>total</sub>); wall piezometer measures static head (H<sub>static</sub>); h = H<sub>total</sub> − H<sub>static</sub>.</p></div>
+        <div class="exp-card" style="cursor:default;"><span class="tag">Arrangement 2</span><h3>Connected Pitot &amp; Piezometer</h3><p>Total and static passages route into adjacent graduated columns for direct comparison of head difference.</p></div>
+        <div class="exp-card" style="cursor:default;"><span class="tag">Arrangement 3</span><h3>Pitot + Piezometer + U-Tube</h3><p>Separate stagnation and static taps connected to a differential U-tube manometer.</p></div>
+        <div class="exp-card" style="cursor:default;"><span class="tag">Arrangement 4 · Default</span><h3>Concentric Pitot-Static Tube</h3><p>Inner stagnation tube + outer static pressure ports connected to a differential manometer.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../../../../index.html">← Back: Lab Portal</a>
+    <a class="btn btn-primary" href="../../Theory/html/index.html">Next: Aim &amp; Theory →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

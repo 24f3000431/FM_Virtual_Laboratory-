@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observation &amp; Results — Reynolds Apparatus | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+<style>
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;margin-bottom:12px;}
+  .field label{display:block;font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);margin-bottom:4px;text-transform:uppercase;}
+  .field input,.field select{width:100%;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;font-family:var(--font-mono);font-size:0.84rem;}
+  .msg-inline{font-size:0.82rem;margin-top:8px;display:none;padding:8px 12px;border-radius:8px;}
+  .msg-inline.show{display:block;}
+  .msg-inline.warn{background:var(--amber-bg);color:var(--amber);}
+  .msg-inline.ok{background:var(--success-bg);color:var(--success);}
+  .graphs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:860px){.graphs-grid{grid-template-columns:1fr;}}
+  .graph-box{background:#fafdff;border:1px solid var(--line);border-radius:10px;padding:12px;}
+  .graph-box h3{margin:0 0 8px;font-size:0.9rem;}
+</style>
+</head>
+<body data-title="Reynolds Apparatus Experiment" data-subtitle="Visualizing laminar, transitional and turbulent flow through a pipe." data-tab="Observation" data-overview="true">
+<div class="wrap">
+
+  <!-- Experimental Parameters -->
+  <div class="card">
+    <div class="card-head">
+      <h2><span class="num">05</span>Experimental Parameters (Water Properties)</h2>
+      <span class="hint">Adjust temperature to update ρ, μ, ν</span>
+    </div>
+    <div class="card-body">
+      <div style="margin-bottom:14px;">
+        <label style="font-family:var(--font-mono); font-size:0.8rem; color:var(--navy);">
+          Water Temperature: <b id="obsTempVal">20 °C</b>
+        </label>
+        <input type="range" id="obsTempSlider" min="10" max="40" value="20" step="1" style="width:100%; max-width:340px; display:block; margin-top:6px;">
+      </div>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="lab">Pipe Diameter (D)</div><div class="val">0.01 m</div></div>
+        <div class="spec-item"><div class="lab">Pipe Length (L)</div><div class="val">0.74 m</div></div>
+        <div class="spec-item"><div class="lab">Fluid</div><div class="val">Water</div></div>
+        <div class="spec-item"><div class="lab">Density (ρ)</div><div class="val" id="pRho">998.2 kg/m³</div></div>
+        <div class="spec-item"><div class="lab">Dynamic Viscosity (μ)</div><div class="val" id="pMu">1.002 × 10⁻³ Pa·s</div></div>
+        <div class="spec-item"><div class="lab">Kinematic Viscosity (ν)</div><div class="val" id="pNu">1.004 × 10⁻⁶ m²/s</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Observation Table -->
+  <div class="card">
+    <div class="card-head">
+      <h2><span class="num">05</span>Observation Table</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn" id="clearAllBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="hint" style="margin-bottom:12px;">Observations saved in the Simulation tab automatically appear here during this session. You can also enter manual readings below.</p>
+      <div class="form-grid">
+        <div class="field"><label>Volume (L)</label><input type="number" id="manVol" step="0.01" min="0.01" placeholder="e.g. 0.25"></div>
+        <div class="field"><label>Time (s)</label><input type="number" id="manTime" step="0.1" min="0.1" placeholder="e.g. 20.0"></div>
+        <div class="field">
+          <label>Observed Flow</label>
+          <select id="manObsFlow">
+            <option value="Laminar">Laminar</option>
+            <option value="Transitional">Transitional</option>
+            <option value="Turbulent">Turbulent</option>
+          </select>
+        </div>
+        <div><button class="btn btn-primary" id="addManualBtn">+ Add Observation</button></div>
+      </div>
+      <div class="msg-inline" id="obsPageMsg"></div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial</th>
+              <th>Volume (L)</th>
+              <th>Time (s)</th>
+              <th>Discharge (m³/s)</th>
+              <th>Velocity (m/s)</th>
+              <th>Re</th>
+              <th>Calc / Observed Flow</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="obsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Graphs -->
+  <div class="card">
+    <div class="card-head"><h2><span class="num">05</span>Experimental Graphs</h2></div>
+    <div class="card-body">
+      <div class="graphs-grid">
+        <div class="graph-box">
+          <h3>Graph 1: Reynolds Number vs. Mean Velocity</h3>
+          <svg id="obsGraph1" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+        <div class="graph-box">
+          <h3>Graph 2: Discharge vs. Reynolds Number</h3>
+          <svg id="obsGraph2" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results & Discussion -->
+  <div class="card">
+    <div class="card-head"><h2><span class="num">05</span>Results &amp; Discussion</h2></div>
+    <div class="card-body">
+      <div class="spec-grid" style="margin-bottom:16px;">
+        <div class="spec-item"><div class="lab">Recorded Trials</div><div class="val" id="statTrials">0</div></div>
+        <div class="spec-item"><div class="lab">Minimum Re</div><div class="val" id="statMinRe">—</div></div>
+        <div class="spec-item"><div class="lab">Maximum Re</div><div class="val" id="statMaxRe">—</div></div>
+        <div class="spec-item"><div class="lab">Est. Critical Re</div><div class="val" id="statCritRe">Pending data</div></div>
+      </div>
+      <p id="transitionSummary" style="background:#f7fcff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:0.9rem;"></p>
+
+      <h3 style="font-size:0.95rem; margin-top:20px;">Discussion Questions (IIT Patna Manual)</h3>
+      <ul class="defs">
+        <li><b>Q1. Critical Re</b> <i>Determine the critical Reynolds number for the present experimental conditions.</i><br>Distinguish between conventional pipe-flow reference limits (Re ≈ 2300–4000) and the actual transition observed in your trials, which depends on inlet calmness and bench vibrations.</li>
+        <li><b>Q2. Flow Nature</b> <i>Comment on the nature of flow for different Reynolds numbers and explain the ideal nature.</i><br>Ideally, laminar flow exhibits a thin, steady axial dye thread (Re &lt; 2300), transitional flow shows intermittent waviness (2300 ≤ Re ≤ 4000), and turbulent flow disperses dye rapidly across the cross-section (Re &gt; 4000).</li>
+        <li><b>Q3. Error Sources</b> <i>Discuss the sources of errors and their effects on the results.</i><br>
+          • <b>Stopwatch reaction time / cylinder meniscus reading:</b> directly alters Q = V/t, shifting v and Re proportionally.<br>
+          • <b>Unstable constant-head tank level:</b> causes discharge drift during collection.<br>
+          • <b>Excessive dye injection velocity:</b> disturbs the centreline streamline and triggers premature transition.<br>
+          • <b>Water temperature variation:</b> changes viscosity μ significantly, altering Re = ρvD/μ.<br>
+          • <b>Pipe diameter measurement error:</b> since A ∝ D² and v ∝ 1/D², Re ∝ 1/D—small diameter errors propagate strongly.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Procedure/html/index.html">← Back: Procedure</a>
+    <a class="btn btn-primary" href="../../Simulation/html/index.html">Next: Open Simulation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+<script src="../../../simulation/config.js"></script>
+<script src="../../../simulation/physics.js"></script>
+<script src="../../../simulation/observation.js"></script>
+<script src="../js/observation-page.js"></script>
+</body>
+</html>

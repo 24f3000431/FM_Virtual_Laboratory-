@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula — Orifice Meter | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Orifice Meter Experiment" data-subtitle="Flow measurement using differential pressure and determination of coefficient of discharge." data-tab="Formula" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>A &amp; B. Measuring Tank Area &amp; Actual Discharge</h2></div>
+    <div class="card-body">
+      <div class="formula-box">A<sub>t</sub> = 0.30 × 0.30 = 0.09 m² (900 cm²) &nbsp;|&nbsp; Q<sub>act</sub> = (A<sub>t</sub> · Δy) / t</div>
+      <ul class="defs">
+        <li><b>A<sub>t</sub></b> = cross-sectional area of measuring tank (m²)</li>
+        <li><b>Δy</b> = rise in measuring tank water level = final − initial level (m)</li>
+        <li><b>t</b> = collection time measured on stopwatch (s)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>C &amp; D. Manometer Reading &amp; Differential Head</h2></div>
+    <div class="card-body">
+      <div class="formula-box">R = |h₁ − h₂| &nbsp;|&nbsp; H = R · (ρ<sub>m</sub>/ρ<sub>f</sub> − 1) = R · (S<sub>m</sub>/S<sub>f</sub> − 1) = 12.6 · R</div>
+      <ul class="defs">
+        <li><b>R</b> = mercury level difference between the two manometer limbs (m, or cm)</li>
+        <li><b>H</b> = equivalent differential pressure head in metres (or cm) of water (equal tap elevations)</li>
+        <li><b>S<sub>m</sub>, S<sub>f</sub></b> = specific gravities (mercury = 13.6, water = 1.0)</li>
+      </ul>
+      <div style="background:var(--amber-bg); color:var(--amber); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:0.84rem;">
+        <b>Unit Correction Note:</b> The printed manual lists 13.6 and 1.0 alongside "kg/cm³". Physically, 13.6 and 1.0 are dimensionless <b>specific gravities (relative densities)</b>. Internally, our simulation uses SI densities (water ≈ 998.2 kg/m³, mercury ≈ 13,546 kg/m³ at 20 °C).
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>E – J. Areas, Theoretical Discharge &amp; Coefficient of Discharge</h2></div>
+    <div class="card-body">
+      <div class="formula-box">a₁ = πd₁²/4 &nbsp;|&nbsp; a₂ = πd₂²/4 &nbsp;|&nbsp; β = d₂/d₁ = 0.60</div>
+      <div class="formula-box">Q<sub>th</sub> = (a₁ · a₂ · √(2gH)) / √(a₁² − a₂²) = a₂ · √(2gH / (1 − β⁴)) &nbsp;|&nbsp; C<sub>d</sub> = Q<sub>act</sub> / Q<sub>th</sub></div>
+      <ul class="defs">
+        <li><b>a₁</b> = π(0.025)²/4 = 4.909 × 10⁻⁴ m² (4.91 cm²; manual rounds to 4.90 cm²)</li>
+        <li><b>a₂</b> = π(0.015)²/4 = 1.767 × 10⁻⁴ m² (1.77 cm²)</li>
+        <li><b>Unit conversions</b> 1 cm = 0.01 m &nbsp;|&nbsp; 1 cm² = 10⁻⁴ m² &nbsp;|&nbsp; 1 L = 0.001 m³ &nbsp;|&nbsp; 1 mL = 10⁻⁶ m³</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>Manual Worked Example (Pages 5–6 Reference)</h2></div>
+    <div class="card-body">
+      <p class="hint" style="margin-bottom:8px;">Reference calculation from the GLOBAL LUMINOUS manual (shown transparently; not hardcoded into the simulation):</p>
+      <ul class="defs">
+        <li><b>Geometry</b> d₁ = 2.5 cm → a₁ = 4.909 cm²; d₂ = 1.5 cm → a₂ = 1.767 cm²; β = 0.60.</li>
+        <li><b>Manual Reference Results</b> The source example reports Q<sub>act</sub> ≈ 456 cm³/s (4.56 × 10⁻⁴ m³/s), Q<sub>th</sub> ≈ 533.79 cm³/s (5.338 × 10⁻⁴ m³/s), yielding C<sub>d</sub> = 456 / 533.79 ≈ <b>0.854</b> (manual rounds to 0.85; minor difference from 4.90 vs 4.909 cm² rounding).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Theory/html/index.html">← Back: Aim &amp; Theory</a>
+    <a class="btn btn-primary" href="../../Setup/html/index.html">Next: Setup →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

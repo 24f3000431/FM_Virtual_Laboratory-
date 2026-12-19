@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup — Bernoulli's Theorem | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Bernoulli's Theorem Experiment" data-subtitle="Verification of conservation of mechanical energy in flowing fluid." data-tab="Setup" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">03</span>Bernoulli Apparatus Schematic</h2></div>
+    <div class="card-body">
+      <p>Water is pumped from the sump tank through an inlet pipe and bypass arrangement into a 700 mm transparent acrylic variable-area channel (inlet → converging section → narrow throat → diverging section → outlet). Eleven vertical piezometer tubes measure local static pressure heads, while a separate stagnation tube measures total stagnation head ($h_p + h_v$).</p>
+
+      <div style="background:#f7fcff; border:1px solid var(--line); border-radius:12px; padding:14px; margin:14px 0;">
+        <svg viewBox="0 0 820 310" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+          <!-- Datum -->
+          <line x1="120" y1="225" x2="690" y2="225" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6 4"/>
+          <text x="122" y="238" font-family="IBM Plex Mono" font-size="9" fill="#475569">Datum</text>
+          <!-- EGL & HGL -->
+          <line x1="170" y1="45" x2="635" y2="54" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <polyline points="170,65 310,78 402,125 495,82 635,70" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <text x="642" y="57" font-family="IBM Plex Mono" font-size="9" fill="#dc2626">EGL</text>
+          <text x="642" y="73" font-family="IBM Plex Mono" font-size="9" fill="#0284c7">HGL</text>
+
+          <!-- Channel -->
+          <polygon points="165,155 250,155 402,175 555,155 640,155 640,205 555,205 402,188 250,205 165,205" fill="#e0f2fe" stroke="#122b3d" stroke-width="2"/>
+          <!-- 11 Piezometer tubes -->
+          <g stroke="#334155" stroke-width="1.2" fill="#bae6fd">
+            <rect x="180" y="58" width="8" height="97"/><rect x="224" y="62" width="8" height="93"/><rect x="268" y="68" width="8" height="90"/>
+            <rect x="312" y="78" width="8" height="86"/><rect x="356" y="96" width="8" height="73"/><rect x="398" y="124" width="8" height="51"/>
+            <rect x="442" y="98" width="8" height="71"/><rect x="486" y="84" width="8" height="80"/><rect x="530" y="74" width="8" height="84"/>
+            <rect x="574" y="70" width="8" height="85"/><rect x="618" y="68" width="8" height="87"/>
+          </g>
+          <!-- Stagnation tube -->
+          <path d="M332,48 L332,180 L322,180" fill="none" stroke="#b45309" stroke-width="2.5"/>
+          <text x="336" y="46" font-family="IBM Plex Mono" font-size="9" font-weight="700" fill="#b45309">Stagnation Tube</text>
+          <text x="402" y="216" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="10.5" fill="#0c4a6e">Throat (T6)</text>
+
+          <!-- Sump, Pump, Bypass, Gate Valve, Measuring Tank -->
+          <rect x="35" y="245" width="180" height="55" rx="4" fill="#bae6fd" stroke="#122b3d" stroke-width="1.8"/>
+          <text x="125" y="276" text-anchor="middle" font-family="Space Grotesk" font-size="10.5" fill="#0c4a6e">Sump Tank (1×0.5×0.4 m)</text>
+          <path d="M85,245 L85,180 L165,180" fill="none" stroke="#122b3d" stroke-width="3"/>
+          <circle cx="85" cy="215" r="13" fill="#fff" stroke="#122b3d" stroke-width="2"/>
+          <text x="66" y="219" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#0c4a6e">Pump</text>
+          <path d="M640,180 L735,180 L735,230" fill="none" stroke="#122b3d" stroke-width="3"/>
+          <rect x="670" y="172" width="24" height="16" fill="#e2e8f0" stroke="#122b3d" stroke-width="1.5"/>
+          <text x="682" y="166" text-anchor="middle" font-family="IBM Plex Mono" font-size="8.5" fill="#0c4a6e">Gate Valve</text>
+          <rect x="690" y="230" width="95" height="70" rx="4" fill="#f0f9ff" stroke="#122b3d" stroke-width="1.8"/>
+          <text x="737" y="268" text-anchor="middle" font-family="Space Grotesk" font-size="9.5" fill="#0c4a6e">Measuring Tank</text>
+        </svg>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item"><div class="lab">Channel Length</div><div class="val">700 mm (0.70 m)</div></div>
+        <div class="spec-item"><div class="lab">Channel Width (b)</div><div class="val">50 mm (0.05 m)</div></div>
+        <div class="spec-item"><div class="lab">Piezometer Tubes</div><div class="val">11 (T1–T11)</div></div>
+        <div class="spec-item"><div class="lab">Sump Tank</div><div class="val">1 × 0.5 × 0.4 m</div></div>
+        <div class="spec-item"><div class="lab">Measuring Tank</div><div class="val">0.5 × 0.4 × 0.4 m</div></div>
+        <div class="spec-item"><div class="lab">Pipe Dia. (Printed)</div><div class="val">150 mm (verify)</div></div>
+      </div>
+      <p class="hint" style="margin-top:10px;"><b>Geometry note:</b> Local channel heights across stations T1–T11 are not provided in the printed manual; the simulation uses a configurable assumed converging-diverging profile (0.048 m inlet → 0.020 m throat → 0.048 m outlet) exposed in <code>config.js</code>.</p>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Formula/html/index.html">← Back: Formula</a>
+    <a class="btn btn-primary" href="../../Procedure/html/index.html">Next: Procedure →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

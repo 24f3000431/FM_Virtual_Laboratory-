@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reynolds Apparatus — Interactive Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../shared/css/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brandblock">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+          <path d="M3 8h18M3 12c4 0 5-3 9-3s5 6 9 6M3 16h18" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Fluid Mechanics Lab · Digital Simulation</div>
+        <h1>Reynolds Apparatus Test Rig</h1>
+        <div class="subtitle">Visualizing laminar, transitional and turbulent flow through a pipe</div>
+      </div>
+    </div>
+    <div class="eyebrow">D = 0.01 m · L = 0.74 m</div>
+  </header>
+
+  <div class="status-strip" id="statusStrip">
+    <span class="step-badge" id="stepBadge">OFF</span>
+    <span id="stepText">Switch <strong>Main Power</strong> ON (180–230 V nominal) to energize the rig.</span>
+  </div>
+
+  <!-- ===== REGION A & B ===== -->
+  <div class="sim-grid">
+
+    <!-- REGION A: APPARATUS VISUALIZATION -->
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="num">A</span> Apparatus Visualization</h2>
+        <span class="hint" id="headStatusTag">EMPTY</span>
+      </div>
+      <div class="card-body">
+        <div class="apparatus-stage">
+          <svg class="apparatus-svg" viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tankWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#aee0f7"/>
+                <stop offset="1" stop-color="#5fb7e6"/>
+              </linearGradient>
+              <linearGradient id="glassTubeBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e8f7fe"/>
+                <stop offset="0.5" stop-color="#f7fcff"/>
+                <stop offset="1" stop-color="#dff2fc"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Dye container on top of constant head tank -->
+            <rect x="82" y="6" width="52" height="24" rx="3" fill="#fee2e2" stroke="#122b3d" stroke-width="1.8"/>
+            <rect x="84" y="14" width="48" height="14" fill="#ef4444" opacity="0.75"/>
+            <text x="142" y="21" font-family="IBM Plex Mono" font-size="9.5" fill="#122b3d">Dye Container</text>
+
+            <!-- Polythene dye supply tube -> central needle inside bell-mouth -->
+            <path d="M108,30 L108,132 L195,132" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="195,129 218,132 195,135" fill="#dc2626"/>
+
+            <!-- Constant Head Tank -->
+            <rect x="30" y="38" width="160" height="130" rx="4" fill="#f7fcff" stroke="#122b3d" stroke-width="2.2"/>
+            <rect id="headWaterRect" x="32" y="166" width="156" height="0" fill="url(#tankWater)"/>
+            <text x="110" y="55" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="11" fill="#0c4a6e">Constant Head Tank</text>
+
+            <!-- Overflow pipe from constant head tank to sump -->
+            <path d="M190,54 L214,54 L330,232" fill="none" stroke="#122b3d" stroke-width="2"/>
+            <path id="overflowStream" d="M190,54 L214,54 L330,232" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 5" opacity="0"/>
+            <text x="275" y="182" font-family="IBM Plex Mono" font-size="9" fill="#5b7285" transform="rotate(55 275 182)">Overflow</text>
+
+            <!-- Bell-mouth entrance -->
+            <path d="M190,108 Q208,120 215,120 L215,144 Q208,144 190,156 Z" fill="#e0f2fe" stroke="#122b3d" stroke-width="2"/>
+            <text x="172" y="103" font-family="IBM Plex Mono" font-size="9" fill="#0c4a6e">Bell-Mouth</text>
+
+            <!-- Horizontal transparent glass tube (canvas overlays exact 215..615, 120..144) -->
+            <rect x="215" y="120" width="400" height="24" fill="url(#glassTubeBg)" stroke="#122b3d" stroke-width="2"/>
+            <text x="415" y="112" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="11" fill="#0c4a6e">Horizontal Glass Tube (D = 0.01 m, L = 0.74 m)</text>
+
+            <!-- Outlet control valve & discharge spout -->
+            <rect x="615" y="124" width="38" height="16" fill="#e2e8f0" stroke="#122b3d" stroke-width="1.8"/>
+            <line x1="634" y1="112" x2="634" y2="124" stroke="#122b3d" stroke-width="2.5"/>
+            <line x1="622" y1="112" x2="646" y2="112" stroke="#0c4a6e" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="634" y="104" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#0c4a6e">Outlet Valve</text>
+            <path d="M653,132 L695,132 Q705,132 705,144 L705,186" fill="none" stroke="#122b3d" stroke-width="2"/>
+            <line id="outletStream" x1="705" y1="186" x2="705" y2="304" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4" opacity="0"/>
+
+            <!-- Measuring Cylinder -->
+            <rect x="665" y="196" width="80" height="114" rx="4" fill="#f7fcff" stroke="#122b3d" stroke-width="2"/>
+            <rect id="cylWaterRect" x="667" y="306" width="76" height="0" fill="url(#tankWater)"/>
+            <g stroke="#64748b" stroke-width="1">
+              <line x1="665" y1="220" x2="677" y2="220"/><line x1="665" y1="242" x2="675" y2="242"/>
+              <line x1="665" y1="264" x2="677" y2="264"/><line x1="665" y1="286" x2="675" y2="286"/>
+            </g>
+            <text x="705" y="326" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="#0c4a6e">Measuring Cylinder</text>
+
+            <!-- Sump Tank -->
+            <rect x="315" y="232" width="240" height="90" rx="4" fill="#e0f2fe" stroke="#122b3d" stroke-width="2.2"/>
+            <rect x="317" y="256" width="236" height="64" fill="url(#tankWater)" opacity="0.8"/>
+            <text x="435" y="294" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="12" fill="#0c4a6e">Sump Tank</text>
+
+            <!-- Delivery pipe, Pump, Supply & Bypass Valves -->
+            <path d="M315,286 L105,286 L105,168" fill="none" stroke="#122b3d" stroke-width="2.2"/>
+            <path d="M180,286 L180,248 L315,248" fill="none" stroke="#122b3d" stroke-width="2"/>
+            <!-- Centrifugal Pump -->
+            <circle cx="238" cy="286" r="18" fill="#ffffff" stroke="#122b3d" stroke-width="2.2"/>
+            <circle cx="238" cy="286" r="9" fill="#0ea5e9" opacity="0.35"/>
+            <text x="238" y="319" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="#0c4a6e">Pump</text>
+            <!-- Water supply valve -->
+            <rect x="97" y="216" width="16" height="16" fill="#fff" stroke="#122b3d" stroke-width="1.8"/>
+            <text x="86" y="228" text-anchor="end" font-family="IBM Plex Mono" font-size="9" fill="#0c4a6e">Supply Valve</text>
+            <!-- Bypass valve -->
+            <rect x="236" y="240" width="16" height="16" fill="#fff" stroke="#122b3d" stroke-width="1.8"/>
+            <text x="244" y="234" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#0c4a6e">Bypass Valve</text>
+          </svg>
+          <canvas id="flowCanvas" width="400" height="24"></canvas>
+        </div>
+        <p class="limitation-note">
+          <b>Visualization note:</b> The dye animation is a qualitative educational visualization driven by the calculated Reynolds number (laminar centreline filament, transitional oscillations, turbulent dispersion) rather than a full Navier–Stokes CFD solver.
+        </p>
+      </div>
+    </div>
+
+    <!-- REGION B: CONTROL PANEL -->
+    <div class="ctrl-stack">
+
+      <!-- Power & Water Controls -->
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B1</span> Power &amp; Water Controls</h2></div>
+        <div class="card-body">
+          <div class="ctrl-group toggle-pair">
+            <div class="toggle-box">
+              <span>Main Power</span>
+              <button class="switch-btn" id="powerBtn">OFF</button>
+            </div>
+            <div class="toggle-box">
+              <span>Pump</span>
+              <button class="switch-btn" id="pumpBtn" disabled>OFF</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Water Supply Valve</span><b id="supplyVal">0%</b></div>
+            <input type="range" class="hud-slider" id="supplySlider" min="0" max="100" value="0" disabled>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Bypass Valve (Open = Recirculate)</span><b id="bypassVal">100%</b></div>
+            <input type="range" class="hud-slider" id="bypassSlider" min="0" max="100" value="100" disabled>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Outlet Control Valve</span><b id="outletVal">0%</b></div>
+            <input type="range" class="hud-slider" id="outletSlider" min="0" max="100" value="0" disabled>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dye & Fluid Controls -->
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B2</span> Dye &amp; Fluid Properties</h2></div>
+        <div class="card-body">
+          <div class="ctrl-group">
+            <div class="toggle-box">
+              <span>Dye Injection Needle</span>
+              <button class="switch-btn" id="dyeBtn" disabled>OFF</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Dye Flow Intensity</span><b id="dyeVal">65%</b></div>
+            <input type="range" class="hud-slider" id="dyeSlider" min="10" max="100" value="65" disabled>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Water Temperature</span><b id="tempVal">20 °C</b></div>
+            <input type="range" class="hud-slider" id="tempSlider" min="10" max="40" value="20" step="1">
+            <div class="prop-row">
+              <div class="prop-chip"><div class="lab">Density (ρ)</div><div class="val" id="rhoDisp">998.2 kg/m³</div></div>
+              <div class="prop-chip"><div class="lab">Viscosity (μ)</div><div class="val" id="muDisp">1.002 mPa·s</div></div>
+            </div>
+          </div>
+          <div class="prop-row">
+            <div>
+              <div class="ctrl-title"><span>Pipe Diameter D (m)</span></div>
+              <input type="number" class="input-inline" id="diaInput" value="0.01" step="0.001" min="0.004" max="0.05">
+            </div>
+            <div>
+              <div class="ctrl-title"><span>Cylinder Capacity</span></div>
+              <select class="input-inline" id="capSelect">
+                <option value="500">500 mL</option>
+                <option value="1000" selected>1000 mL (1 L)</option>
+                <option value="2000">2000 mL (2 L)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Measurement Controls -->
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B3</span> Manual Measurement</h2></div>
+        <div class="card-body">
+          <div class="meas-readout-row">
+            <div class="lcd-chip"><div class="lab">Stopwatch</div><div class="val" id="swDisplay">0.0 s</div></div>
+            <div class="lcd-chip"><div class="lab">Cylinder Volume</div><div class="val" id="cylVolDisplay">0 / 1000 mL</div></div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Your Observed Flow Pattern</span></div>
+            <select class="input-inline" id="obsRegimeSelect">
+              <option value="Laminar">Laminar (straight dye thread)</option>
+              <option value="Transitional">Transitional (oscillating / wavy)</option>
+              <option value="Turbulent">Turbulent (dispersed / mixed)</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="startBtn" disabled>▶ Start Collection</button>
+            <button class="btn btn-sm" id="stopBtn" disabled>■ Stop</button>
+            <button class="btn btn-sm" id="resetMeasBtn" disabled>↺ Reset</button>
+            <button class="btn btn-success btn-sm" id="saveObsBtn" disabled>💾 Save Observation</button>
+          </div>
+          <div class="msg-inline" id="measMsg"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== REGION C: LIVE RESULT PANEL ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">C</span> Live Result Panel</h2>
+      <span class="hint">Conventional ref: Re &lt; 2300 Laminar · 2300–4000 Transitional · &gt; 4000 Turbulent</span>
+    </div>
+    <div class="card-body">
+      <div class="results-grid">
+        <div class="res-tile"><div class="lab">Discharge (Q)</div><div class="val"><span id="resQ">0.00</span> <span class="unit">m³/s</span></div></div>
+        <div class="res-tile"><div class="lab">Mean Velocity (v)</div><div class="val"><span id="resV">0.000</span> <span class="unit">m/s</span></div></div>
+        <div class="res-tile"><div class="lab">Reynolds Number (Re)</div><div class="val" id="resRe">0</div></div>
+        <div class="res-tile"><div class="lab">Calculated Regime</div><div class="regime-pill" id="resCalcRegime">No Flow</div></div>
+        <div class="res-tile"><div class="lab">Observed Regime</div><div class="val" style="font-size:1rem;" id="resObsRegime">Laminar</div></div>
+        <div class="res-tile"><div class="lab">Collected Volume</div><div class="val" id="resVol">0 mL</div></div>
+        <div class="res-tile"><div class="lab">Elapsed Time</div><div class="val" id="resTime">0.0 s</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LIVE GRAPHS ===== -->
+  <div class="card sim-section">
+    <div class="card-head"><h2><span class="num">D</span> Live Experimental Graphs</h2></div>
+    <div class="card-body">
+      <div class="graphs-grid">
+        <div class="graph-box">
+          <h3>Reynolds Number vs. Mean Velocity</h3>
+          <svg class="graph-svg" id="graph1Svg"></svg>
+        </div>
+        <div class="graph-box">
+          <h3>Discharge vs. Reynolds Number</h3>
+          <svg class="graph-svg" id="graph2Svg"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OBSERVATION TABLE ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">E</span> Saved Observations</h2>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn btn-sm" id="clearTableBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial</th>
+              <th>Volume (L)</th>
+              <th>Time (s)</th>
+              <th>Discharge (m³/s)</th>
+              <th>Velocity (m/s)</th>
+              <th>Re</th>
+              <th>Calculated Flow</th>
+              <th>Observed Flow</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="obsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="physics.js"></script>
+<script src="flow-animation.js"></script>
+<script src="measurement.js"></script>
+<script src="observation.js"></script>
+<script src="controls.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

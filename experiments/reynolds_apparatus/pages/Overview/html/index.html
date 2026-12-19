@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — Reynolds Apparatus | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Reynolds Apparatus Experiment" data-subtitle="Visualizing laminar, transitional and turbulent flow through a pipe." data-tab="Overview" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Experiment Overview</h2></div>
+    <div class="card-body">
+      <p><b>Objective:</b> To study different patterns of a flow through a pipe and correlate them with the Reynolds number of the flow.</p>
+      <p>Originally demonstrated by Osborne Reynolds in 1883, this classic Fluid Mechanics experiment injects a fine dye filament into water flowing through a transparent glass tube. By varying the flow rate and measuring discharge manually with a measuring cylinder and stopwatch, students observe how fluid motion transitions from smooth parallel layers to chaotic turbulent mixing.</p>
+      <p><b>Why Reynolds number matters:</b> The dimensionless Reynolds number ($Re$) predicts flow regime across pipes, aircraft wings, blood vessels, and industrial heat exchangers—governing friction losses, heat transfer, and mixing rates.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Three Flow Regimes</h2></div>
+    <div class="card-body">
+      <div class="exp-grid">
+        <div class="exp-card" style="cursor:default;">
+          <span class="tag" style="background:var(--success-bg); color:var(--success);">Re &lt; 2300</span>
+          <h3>Laminar Flow</h3>
+          <svg viewBox="0 0 240 60" style="width:100%; height:auto; margin:8px 0;">
+            <rect x="4" y="10" width="232" height="40" rx="4" fill="#f0f9ff" stroke="#122b3d" stroke-width="1.5"/>
+            <line x1="12" y1="30" x2="228" y2="30" stroke="#dc2626" stroke-width="2.5"/>
+          </svg>
+          <p>Orderly, parallel fluid layers with a crisp, straight central dye filament and no significant lateral mixing.</p>
+        </div>
+
+        <div class="exp-card" style="cursor:default;">
+          <span class="tag" style="background:var(--amber-bg); color:var(--amber);">2300 ≤ Re ≤ 4000</span>
+          <h3>Transitional Flow</h3>
+          <svg viewBox="0 0 240 60" style="width:100%; height:auto; margin:8px 0;">
+            <rect x="4" y="10" width="232" height="40" rx="4" fill="#f0f9ff" stroke="#122b3d" stroke-width="1.5"/>
+            <path d="M12,30 L60,30 Q80,18 100,30 T140,30 T180,30 T228,32" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          </svg>
+          <p>Intermittent behavior where the dye filament develops waves, oscillations, and occasional bursts of mixing.</p>
+        </div>
+
+        <div class="exp-card" style="cursor:default;">
+          <span class="tag" style="background:#fee2e2; color:var(--danger);">Re &gt; 4000</span>
+          <h3>Turbulent Flow</h3>
+          <svg viewBox="0 0 240 60" style="width:100%; height:auto; margin:8px 0;">
+            <rect x="4" y="10" width="232" height="40" rx="4" fill="#f0f9ff" stroke="#122b3d" stroke-width="1.5"/>
+            <path d="M12,30 L38,30 C55,14 70,46 90,22 C110,44 130,15 155,38 C178,16 200,45 228,26" fill="none" stroke="#dc2626" stroke-width="2" opacity="0.8"/>
+            <circle cx="110" cy="24" r="3" fill="#dc2626" opacity="0.45"/><circle cx="150" cy="36" r="4" fill="#dc2626" opacity="0.4"/>
+            <circle cx="188" cy="22" r="3.5" fill="#dc2626" opacity="0.45"/><circle cx="212" cy="38" r="3" fill="#dc2626" opacity="0.4"/>
+          </svg>
+          <p>Irregular, swirling eddy motion where the dye filament breaks up rapidly and disperses across the pipe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Apparatus Specifications &amp; Learning Outcomes</h2></div>
+    <div class="card-body">
+      <div class="spec-grid">
+        <div class="spec-item"><div class="lab">Pipe Diameter (D)</div><div class="val">0.01 m (10 mm)</div></div>
+        <div class="spec-item"><div class="lab">Pipe Length (L)</div><div class="val">0.74 m (740 mm)</div></div>
+        <div class="spec-item"><div class="lab">Working Fluid</div><div class="val">Water (20 °C ref)</div></div>
+        <div class="spec-item"><div class="lab">Reference Manual</div><div class="val">IIT Patna ME Lab</div></div>
+      </div>
+      <ul class="defs" style="margin-top:16px;">
+        <li><b>01</b> Operate a constant-head hydraulic rig with supply, bypass, outlet, and dye controls.</li>
+        <li><b>02</b> Visually distinguish laminar, transitional, and turbulent pipe flows via dye injection.</li>
+        <li><b>03</b> Measure volumetric discharge manually using a graduated cylinder and stopwatch.</li>
+        <li><b>04</b> Compute mean velocity and Reynolds number, plot Re curves, and evaluate experimental errors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../../../../index.html">← Back: Lab Portal</a>
+    <a class="btn btn-primary" href="../../Theory/html/index.html">Next: Aim &amp; Theory →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

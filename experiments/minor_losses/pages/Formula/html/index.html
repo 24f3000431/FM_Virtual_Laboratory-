@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula — Minor Losses in Pipe Fittings | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Minor Losses in Pipe Fittings" data-subtitle="Experimental determination of minor head loss coefficients for different pipe fittings." data-tab="Formula" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>A–E. Area, Discharge, Velocity &amp; Manometer Head</h2></div>
+    <div class="card-body">
+      <div class="formula-box">a = πd²/4 &nbsp;|&nbsp; Q = (A<sub>t</sub> · Δy)/t &nbsp;|&nbsp; V = Q/a &nbsp;|&nbsp; h<sub>p</sub> = x·(S<sub>m</sub>/S<sub>f</sub> − 1) = 12.6·x</div>
+      <ul class="defs">
+        <li><b>A<sub>t</sub></b> = collecting tank area (configurable default 0.09 m² = 900 cm²)</li>
+        <li><b>x</b> = |h₁ − h₂| = mercury interface difference (keep x and h<sub>p</sub> in consistent length units)</li>
+        <li><b>Unit conversions</b> 1 m = 100 cm &nbsp;|&nbsp; 1 m² = 10⁴ cm² &nbsp;|&nbsp; 1 m³ = 10⁶ cm³ &nbsp;|&nbsp; 1 L = 1000 cm³ &nbsp;|&nbsp; 1 cm³/s = 10⁻⁶ m³/s</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>F–I. Energy Equation &amp; Fitting-Specific K Conventions</h2></div>
+    <div class="card-body">
+      <div class="formula-box">h<sub>L</sub> = (p₁ − p₂)/(ρg) + (V₁² − V₂²)/(2g) + (z₁ − z₂)</div>
+      <ul class="defs">
+        <li><b>Constant-Diameter Fittings (Large Bend, Small Bend, Gate Valve, Globe Valve)</b> V₁ = V₂ and z₁ = z₂, so h<sub>L</sub> = h<sub>p</sub> = 12.6x and <b>K = 2gh<sub>L</sub> / V²</b> (V = 15 mm pipe velocity).</li>
+        <li><b>Sudden Enlargement (15 → 25 mm)</b> V₁ = Q/a₁, V₂ = Q/a₂. Ideal Borda-Carnot: <b>h<sub>L,ideal</sub> = (V₁ − V₂)²/(2g)</b>. Experimental: <b>h<sub>L</sub> = (V₁² − V₂²)/(2g) − h<sub>p</sub></b> (since static pressure recovers downstream, p₂ &gt; p₁), and manual convention: <b>K = 2gh<sub>L</sub> / (V₁ − V₂)²</b>.</li>
+        <li><b>Sudden Contraction (25 → 15 mm)</b> V<sub>large</sub> = Q/A<sub>large</sub>, V<sub>small</sub> = Q/A<sub>small</sub>. Experimental: <b>h<sub>L</sub> = h<sub>p</sub> + (V<sub>large</sub>² − V<sub>small</sub>²)/(2g)</b>, and conventional contraction coefficient: <b>K<sub>c</sub> = 2gh<sub>L</sub> / V<sub>small</sub>²</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Theory/html/index.html">← Back: Aim &amp; Theory</a>
+    <a class="btn btn-primary" href="../../Setup/html/index.html">Next: Setup →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

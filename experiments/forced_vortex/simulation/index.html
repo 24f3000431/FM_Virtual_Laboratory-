@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cylindrical Forced Vortex Experiment</title>
+<style>
+  :root{
+    --bg:#eef2f5;
+    --panel:#ffffff;
+    --border:#d3dbe2;
+    --border-strong:#aebac4;
+    --text:#1b2833;
+    --muted:#5c6b76;
+    --accent:#0d5aa7;
+    --accent-2:#1d7fd6;
+    --liquid-fill: rgba(30,136,229,0.28);
+    --liquid-fill-strong: rgba(21,101,192,0.55);
+    --liquid-edge:#0d5aa7;
+    --wall:#26333d;
+    --arrow:#e2560f;
+    --arrow2:#f2960c;
+    --warn-bg:#fff4e5;
+    --warn-border:#e2560f;
+    --warn-text:#7a3405;
+    --ok-bg:#eef7ee;
+    --mono: "SFMono-Regular", Consolas, Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    padding:20px;
+    line-height:1.4;
+  }
+  .app{max-width:1280px;margin:0 auto;}
+  header.top{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  header.top h1{
+    font-size:22px;
+    letter-spacing:0.02em;
+    margin:0;
+    font-weight:700;
+    color:var(--text);
+  }
+  header.top .subtitle{
+    font-size:12.5px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:16px 18px;
+  }
+  .card h2{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    margin:0 0 12px 0;
+    font-weight:700;
+    border-bottom:1px solid var(--border);
+    padding-bottom:8px;
+  }
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(280px,0.9fr);
+    gap:16px;
+    align-items:start;
+  }
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr;}
+  }
+  .viz-card canvas{
+    width:100%;
+    height:auto;
+    display:block;
+    background:#fbfcfd;
+    border:1px solid var(--border);
+    border-radius:4px;
+  }
+  .viz-hint{
+    font-size:11px;color:var(--muted);margin-top:8px;
+  }
+  .warning{
+    margin-top:10px;
+    background:var(--warn-bg);
+    border:1px solid var(--warn-border);
+    color:var(--warn-text);
+    padding:9px 12px;
+    border-radius:4px;
+    font-size:13px;
+    font-weight:600;
+  }
+  .warning:empty{display:none;}
+  .control-panel{display:flex;flex-direction:column;gap:14px;}
+  .field{margin-bottom:12px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:12.5px;font-weight:600;color:var(--text);
+    margin-bottom:5px;
+  }
+  .field label .unit{color:var(--muted);font-weight:500;font-size:11.5px;}
+  .field .row{display:flex;gap:8px;align-items:center;}
+  .field input[type="number"]{
+    width:78px;flex:0 0 auto;
+    padding:5px 6px;
+    border:1px solid var(--border-strong);
+    border-radius:4px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text);
+    background:#fafcfe;
+  }
+  .field input[type="range"]{
+    flex:1 1 auto;
+    accent-color:var(--accent-2);
+    height:20px;
+  }
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+  button{
+    font-family:var(--sans);
+    font-size:12.5px;
+    font-weight:600;
+    padding:8px 12px;
+    border-radius:4px;
+    border:1px solid var(--border-strong);
+    background:#f4f7f9;
+    color:var(--text);
+    cursor:pointer;
+    transition:background 0.12s ease, border-color 0.12s ease;
+  }
+  button:hover{background:#e8eef2;}
+  button.primary{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  button.primary:hover{background:var(--accent-2);}
+  button:active{transform:translateY(1px);}
+  button.active-state{
+    background:var(--arrow2);
+    border-color:var(--arrow2);
+    color:#fff;
+  }
+  dl.results{
+    display:grid;
+    grid-template-columns:1fr auto;
+    row-gap:7px;
+    column-gap:10px;
+    margin:0;
+    font-size:12.8px;
+  }
+  dl.results dt{color:var(--muted);font-weight:600;}
+  dl.results dd{margin:0;font-family:var(--mono);font-weight:700;color:var(--text);text-align:right;}
+  dl.results dd.hl{color:var(--arrow);}
+  .divider-label{
+    grid-column:1 / -1;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--accent);
+    font-weight:700;
+    margin-top:6px;
+    padding-top:8px;
+    border-top:1px dashed var(--border);
+  }
+  .divider-label:first-child{margin-top:0;padding-top:0;border-top:none;}
+  .particle-picker{
+    display:flex;align-items:center;gap:8px;margin-top:10px;
+  }
+  .particle-picker select{
+    flex:1;padding:5px 6px;border-radius:4px;border:1px solid var(--border-strong);
+    font-family:var(--mono);font-size:12px;background:#fafcfe;
+  }
+  .bottom-row{margin-top:16px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px;}
+  @media (max-width:880px){.bottom-row{grid-template-columns:1fr;}}
+  .graph-card canvas{
+    width:100%;height:auto;display:block;
+    background:#fbfcfd;border:1px solid var(--border);border-radius:4px;
+  }
+  details.card{padding:0;}
+  details.card summary{
+    cursor:pointer;
+    list-style:none;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    font-weight:700;
+    padding:16px 18px;
+    border-bottom:1px solid transparent;
+  }
+  details[open].card summary{border-bottom:1px solid var(--border);}
+  details.card summary::-webkit-details-marker{display:none;}
+  details.card summary::before{content:"▸ ";color:var(--accent);}
+  details[open].card summary::before{content:"▾ ";}
+  .physics-body{padding:14px 18px 18px 18px;font-size:13px;}
+  .physics-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:700px){.physics-grid{grid-template-columns:1fr;}}
+  .formula-block{
+    background:#f4f7fa;border:1px solid var(--border);border-radius:4px;
+    padding:10px 12px;margin-bottom:10px;font-family:var(--mono);font-size:12.5px;
+    color:var(--text);
+  }
+  .formula-block .name{color:var(--muted);font-family:var(--sans);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:4px;}
+  .formula-block .sub{color:var(--accent);margin-top:4px;display:block;}
+  footer.note{
+    margin-top:18px;font-size:11px;color:var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div>
+      <div class="subtitle">Virtual Fluid Mechanics Laboratory</div>
+      <h1>Cylindrical Forced Vortex Experiment</h1>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: 2D visualization -->
+    <section class="card viz-card">
+      <h2>2D Container — Coordinate System &amp; Side View</h2>
+      <canvas id="mainCanvas" width="640" height="720"></canvas>
+      <div class="viz-hint">Click any particle (top or side view) to select it, or use "Select Particle" in the panel.</div>
+      <div class="warning" id="warningBox"></div>
+    </section>
+
+    <!-- RIGHT: controls + results -->
+    <aside class="control-panel">
+      <div class="card">
+        <h2>Simulation Parameters</h2>
+
+        <div class="field">
+          <label>Angular Velocity (ω) <span class="unit">rad/s</span></label>
+          <div class="row">
+            <input type="number" id="numOmega" value="5.00" step="0.1" min="0" max="15">
+            <input type="range" id="rngOmega" value="5.00" step="0.1" min="0" max="15">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Cylinder Radius (R) <span class="unit">m</span></label>
+          <div class="row">
+            <input type="number" id="numR" value="1.00" step="0.05" min="0.2" max="2.0">
+            <input type="range" id="rngR" value="1.00" step="0.05" min="0.2" max="2.0">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Initial Liquid Height (h₀) <span class="unit">m</span></label>
+          <div class="row">
+            <input type="number" id="numH0" value="1.50" step="0.05" min="0.1" max="2.2">
+            <input type="range" id="rngH0" value="1.50" step="0.05" min="0.1" max="2.2">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Gravity (g) <span class="unit">m/s²</span></label>
+          <div class="row">
+            <input type="number" id="numG" value="9.81" step="0.01" min="1" max="25">
+            <input type="range" id="rngG" value="9.81" step="0.1" min="1" max="25">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Animation Speed <span class="unit" id="speedLabel">1.0×</span></label>
+          <div class="row">
+            <input type="range" id="rngSpeed" value="1" step="0.1" min="0.1" max="3">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="btnStart">▶ Start</button>
+          <button id="btnPause">⏸ Pause</button>
+          <button id="btnReset">↻ Reset</button>
+        </div>
+        <div class="particle-picker">
+          <button id="btnSelectParticle" style="white-space:nowrap;">Select Particle</button>
+          <select id="particleSelect"></select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Live Results</h2>
+        <dl class="results" id="resultsList">
+          <div class="divider-label">Vortex State</div>
+          <dt>Angular Velocity</dt><dd id="rOmega">ω = 5.00 rad/s</dd>
+          <dt>Cylinder Radius</dt><dd id="rR">R = 1.00 m</dd>
+          <dt>Center Height</dt><dd id="rZc">z_c = —</dd>
+          <dt>Wall Height</dt><dd id="rZw">z_w = —</dd>
+          <dt>Height Difference</dt><dd id="rDh">Δh = —</dd>
+          <dt>Maximum Velocity</dt><dd id="rVmax">v_max = —</dd>
+
+          <div class="divider-label">Selected Particle</div>
+          <dt>Radius</dt><dd id="pR">r = —</dd>
+          <dt>Tangential Velocity</dt><dd class="hl" id="pV">v = —</dd>
+          <dt>X Coordinate</dt><dd id="pX">x = —</dd>
+          <dt>Y Coordinate</dt><dd id="pY">y = —</dd>
+          <dt>Angular Position</dt><dd id="pTheta">θ = —</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <div class="bottom-row">
+    <div class="card graph-card">
+      <h2>Free Surface Profile</h2>
+      <canvas id="graphCanvas" width="760" height="320"></canvas>
+    </div>
+
+    <details class="card" open>
+      <summary>Physics</summary>
+      <div class="physics-body">
+        <div class="physics-grid">
+          <div>
+            <div class="formula-block">
+              <span class="name">Forced Vortex — Tangential Velocity</span>
+              v = ω·r
+              <span class="sub" id="fV"></span>
+            </div>
+            <div class="formula-block">
+              <span class="name">Free Surface Profile</span>
+              z(r) = h₀ − ω²R²/(4g) + ω²r²/(2g)
+              <span class="sub" id="fZ"></span>
+            </div>
+          </div>
+          <div>
+            <div class="formula-block">
+              <span class="name">Height Difference (wall − center)</span>
+              Δh = ω²R²/(2g)
+              <span class="sub" id="fDh"></span>
+            </div>
+            <div class="formula-block">
+              <span class="name">Maximum Tangential Velocity</span>
+              v_max = ω·R
+              <span class="sub" id="fVmax"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <footer class="note">Free-surface shape, particle motion and all readouts are computed live from the forced-vortex equations — nothing here is pre-scripted.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =====================================================================
+     1. PURE PHYSICS FUNCTIONS
+  ===================================================================== */
+  function calculateSurfaceHeight(r, omega, R, h0, g){
+    return h0 - (omega*omega*R*R)/(4*g) + (omega*omega*r*r)/(2*g);
+  }
+  function calculateCenterHeight(omega, R, h0, g){
+    return calculateSurfaceHeight(0, omega, R, h0, g);
+  }
+  function calculateWallHeight(omega, R, h0, g){
+    return calculateSurfaceHeight(R, omega, R, h0, g);
+  }
+  function calculateHeightDifference(omega, R, g){
+    return (omega*omega*R*R)/(2*g);
+  }
+  function calculateTangentialVelocity(omega, r){
+    return omega * r;
+  }
+  function calculateParticleCoordinates(r, theta){
+    return { x: r*Math.cos(theta), y: r*Math.sin(theta) };
+  }
+
+  /* =====================================================================
+     2. STATE
+  ===================================================================== */
+  const TANK_WALL_HEIGHT = 2.4;   // fixed physical tank height (m)
+  const R_SCALE_MAX = 2.2;        // used to keep drawing scale stable
+
+  const state = {
+    omega: 5.00,
+    R: 1.00,
+    h0: 1.50,
+    g: 9.81,
+    speed: 1.0,
+    playing: false,
+    simTime: 0,          // seconds of simulated rotation time
+    lastFrame: null,
+    zc: 0, zw: 0, dh: 0, vmax: 0,
+    particles: [],
+    selectedIndex: 0,
+    mainScreenParticles: [],   // {x,y,r,particle} in side-view canvas coords, per frame
+    topScreenParticles: []     // {x,y,r,particle} in top-view canvas coords, per frame
+  };
+
+  function makeParticles(){
+    const N = 10;
+    const arr = [];
+    for(let i=0;i<N;i++){
+      arr.push({
+        id: i,
+        r: 0.12 + (state.R - 0.12) * ((i+0.5)/N) * (0.55 + 0.45*Math.random()),
+        theta0: Math.random()*Math.PI*2,
+        heightFrac: 0.15 + 0.75*Math.random() // fraction of local surface depth, fixed for the particle
+      });
+    }
+    // clamp radii within current R
+    arr.forEach(p => { p.r = Math.min(p.r, state.R*0.97); });
+    return arr;
+  }
+  state.particles = makeParticles();
+
+  /* =====================================================================
+     3. DOM REFS
+  ===================================================================== */
+  const el = id => document.getElementById(id);
+  const numOmega = el('numOmega'), rngOmega = el('rngOmega');
+  const numR = el('numR'), rngR = el('rngR');
+  const numH0 = el('numH0'), rngH0 = el('rngH0');
+  const numG = el('numG'), rngG = el('rngG');
+  const rngSpeed = el('rngSpeed'), speedLabel = el('speedLabel');
+  const btnStart = el('btnStart'), btnPause = el('btnPause'), btnReset = el('btnReset');
+  const btnSelectParticle = el('btnSelectParticle'), particleSelect = el('particleSelect');
+  const warningBox = el('warningBox');
+
+  const mainCanvas = el('mainCanvas'), mctx = mainCanvas.getContext('2d');
+  const graphCanvas = el('graphCanvas'), gctx = graphCanvas.getContext('2d');
+
+  const rOmega = el('rOmega'), rR = el('rR'), rZc = el('rZc'), rZw = el('rZw'),
+        rDh = el('rDh'), rVmax = el('rVmax');
+  const pR = el('pR'), pV = el('pV'), pX = el('pX'), pY = el('pY'), pTheta = el('pTheta');
+  const fV = el('fV'), fZ = el('fZ'), fDh = el('fDh'), fVmax = el('fVmax');
+
+  /* =====================================================================
+     4. INPUT SYNC HELPERS
+  ===================================================================== */
+  function bindPair(numInput, rangeInput, key, decimals, onChange){
+    function apply(v){
+      v = parseFloat(v);
+      if(isNaN(v)) return;
+      const min = parseFloat(numInput.min), max = parseFloat(numInput.max);
+      v = Math.min(max, Math.max(min, v));
+      state[key] = v;
+      numInput.value = v.toFixed(decimals);
+      rangeInput.value = v;
+      onChange && onChange();
+    }
+    numInput.addEventListener('input', () => apply(numInput.value));
+    numInput.addEventListener('change', () => apply(numInput.value));
+    rangeInput.addEventListener('input', () => apply(rangeInput.value));
+    return apply;
+  }
+
+  const applyOmega = bindPair(numOmega, rngOmega, 'omega', 2, onParamChange);
+  const applyR = bindPair(numR, rngR, 'R', 2, () => { onGeometryChange(); onParamChange(); });
+  const applyH0 = bindPair(numH0, rngH0, 'h0', 2, onParamChange);
+  const applyG = bindPair(numG, rngG, 'g', 2, onParamChange);
+
+  rngSpeed.addEventListener('input', () => {
+    state.speed = parseFloat(rngSpeed.value);
+    speedLabel.textContent = state.speed.toFixed(1) + '×';
+  });
+
+  function onGeometryChange(){
+    // radius changed -> regenerate particle radii distribution scaled to new R,
+    // but keep count & general spread; clamp existing particle radii into new R
+    state.particles.forEach(p => { p.r = Math.min(p.r, state.R*0.97); });
+    populateParticleSelect();
+  }
+
+  /* =====================================================================
+     5. BUTTONS
+  ===================================================================== */
+  btnStart.addEventListener('click', () => {
+    state.playing = true;
+    state.lastFrame = null;
+    btnStart.classList.add('active-state');
+    btnPause.classList.remove('active-state');
+  });
+  btnPause.addEventListener('click', () => {
+    state.playing = false;
+    btnPause.classList.add('active-state');
+    btnStart.classList.remove('active-state');
+  });
+  btnReset.addEventListener('click', () => {
+    state.playing = false;
+    state.simTime = 0;
+    state.lastFrame = null;
+    btnStart.classList.remove('active-state');
+    btnPause.classList.remove('active-state');
+    applyOmega(5.00); applyR(1.00); applyH0(1.50); applyG(9.81);
+    rngSpeed.value = 1; state.speed = 1; speedLabel.textContent = '1.0×';
+    state.particles = makeParticles();
+    state.selectedIndex = 0;
+    populateParticleSelect();
+    onGeometryChange();
+    onParamChange();
+  });
+  btnSelectParticle.addEventListener('click', () => {
+    state.selectedIndex = (state.selectedIndex + 1) % state.particles.length;
+    particleSelect.value = state.selectedIndex;
+  });
+  particleSelect.addEventListener('change', () => {
+    state.selectedIndex = parseInt(particleSelect.value, 10);
+  });
+
+  function populateParticleSelect(){
+    particleSelect.innerHTML = '';
+    state.particles.forEach((p, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = 'Particle ' + (i+1) + '  (r=' + p.r.toFixed(2) + ' m)';
+      particleSelect.appendChild(opt);
+    });
+    particleSelect.value = state.selectedIndex;
+  }
+  populateParticleSelect();
+
+  /* =====================================================================
+     6. PHYSICS-DEPENDENT DERIVED VALUES (recomputed only on param change)
+  ===================================================================== */
+  function onParamChange(){
+    const { omega, R, h0, g } = state;
+    state.zc = calculateCenterHeight(omega, R, h0, g);
+    state.zw = calculateWallHeight(omega, R, h0, g);
+    state.dh = calculateHeightDifference(omega, R, g);
+    state.vmax = calculateTangentialVelocity(omega, R);
+
+    // recompute each particle's fixed vertical position (depends on local surface height)
+    state.particles.forEach(p => {
+      const zSurf = Math.max(0, calculateSurfaceHeight(p.r, omega, R, h0, g));
+      p.z = p.heightFrac * zSurf;
+    });
+
+    updateLiveResultsStatic();
+    updateWarnings();
+    drawGraph();
+  }
+
+  function updateWarnings(){
+    let msgs = [];
+    if(state.zc < 0){
+      msgs.push('⚠️ Warning: The selected angular velocity is too high for the current liquid depth.');
+    }
+    if(state.zw > TANK_WALL_HEIGHT){
+      msgs.push('⚠️ Overflow condition: wall height exceeds the container height.');
+    }
+    warningBox.textContent = msgs.join('  ');
+  }
+
+  function updateLiveResultsStatic(){
+    const { omega, R, zc, zw, dh, vmax } = state;
+    rOmega.textContent = 'ω = ' + omega.toFixed(2) + ' rad/s';
+    rR.textContent = 'R = ' + R.toFixed(2) + ' m';
+    rZc.textContent = 'z_c = ' + zc.toFixed(3) + ' m';
+    rZw.textContent = 'z_w = ' + zw.toFixed(3) + ' m';
+    rDh.textContent = 'Δh = ' + dh.toFixed(3) + ' m';
+    rVmax.textContent = 'v_max = ' + vmax.toFixed(3) + ' m/s';
+
+    fV.textContent = 'v = ' + omega.toFixed(2) + ' × r';
+    fZ.textContent = 'z(r) = ' + (state.h0 - (omega*omega*R*R)/(4*state.g)).toFixed(3) + ' + ' + ((omega*omega)/(2*state.g)).toFixed(3) + '·r²';
+    fDh.textContent = 'Δh = ' + dh.toFixed(3) + ' m  (ω=' + omega.toFixed(2) + ', R=' + R.toFixed(2) + ')';
+    fVmax.textContent = 'v_max = ' + omega.toFixed(2) + ' × ' + R.toFixed(2) + ' = ' + vmax.toFixed(3) + ' m/s';
+  }
+
+  /* =====================================================================
+     7. PER-FRAME SELECTED-PARTICLE DASHBOARD UPDATE (cheap)
+  ===================================================================== */
+  function updateSelectedParticleDashboard(){
+    const p = state.particles[state.selectedIndex];
+    if(!p) return;
+    const theta = p.theta0 + state.omega * state.simTime;
+    const coords = calculateParticleCoordinates(p.r, theta);
+    const v = calculateTangentialVelocity(state.omega, p.r);
+    let thetaDeg = (theta * 180/Math.PI) % 360;
+    if(thetaDeg < 0) thetaDeg += 360;
+
+    pR.textContent = 'r = ' + p.r.toFixed(2) + ' m';
+    pV.textContent = 'v = ' + v.toFixed(2) + ' m/s';
+    pX.textContent = 'x = ' + coords.x.toFixed(2) + ' m';
+    pY.textContent = 'y = ' + coords.y.toFixed(2) + ' m';
+    pTheta.textContent = 'θ = ' + thetaDeg.toFixed(0) + '°';
+  }
+
+  /* =====================================================================
+     8. MAIN CANVAS RENDERING (top-view + side-view, single canvas)
+  ===================================================================== */
+  const CW = mainCanvas.width, CH = mainCanvas.height;
+  const TOP_VIEW_H = 220;       // top-view region height
+  const GAP = 34;                // gap / divider label area
+  const SIDE_VIEW_TOP = TOP_VIEW_H + GAP;
+  const SIDE_VIEW_H = CH - SIDE_VIEW_TOP - 20;
+
+  function drawArrowHead(ctx, x, y, angle, size, color){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.lineTo(-size, size*0.55);
+    ctx.lineTo(-size, -size*0.55);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderMain(){
+    mctx.clearRect(0,0,CW,CH);
+    drawTopView();
+    // divider
+    mctx.strokeStyle = '#d3dbe2';
+    mctx.setLineDash([4,4]);
+    mctx.beginPath();
+    mctx.moveTo(20, TOP_VIEW_H + GAP/2);
+    mctx.lineTo(CW-20, TOP_VIEW_H + GAP/2);
+    mctx.stroke();
+    mctx.setLineDash([]);
+    mctx.fillStyle = '#5c6b76';
+    mctx.font = '600 11px -apple-system,Segoe UI,Roboto,sans-serif';
+    mctx.textAlign = 'center';
+    mctx.fillText('SIDE VIEW — CONTAINER CROSS-SECTION', CW/2, TOP_VIEW_H + GAP/2 + 4);
+    drawSideView();
+  }
+
+  /* ---------- TOP VIEW (coordinate system, rotation, velocity vector) ---------- */
+  function drawTopView(){
+    const cx = 140, cy = 20 + TOP_VIEW_H/2 - 6;
+    const availR = Math.min(140, TOP_VIEW_H/2 - 30);
+    const scale = availR / R_SCALE_MAX;
+    const R = state.R;
+
+    mctx.fillStyle = '#8a97a1';
+    mctx.font = '700 11px -apple-system,Segoe UI,Roboto,sans-serif';
+    mctx.textAlign = 'left';
+    mctx.fillText('TOP VIEW — ROTATION & COORDINATES', 20, 20);
+
+    // outer circle (cylinder boundary)
+    mctx.beginPath();
+    mctx.arc(cx, cy, R*scale, 0, Math.PI*2);
+    mctx.strokeStyle = '#26333d';
+    mctx.lineWidth = 2;
+    mctx.stroke();
+    mctx.fillStyle = 'rgba(30,136,229,0.12)';
+    mctx.fill();
+
+    // axes
+    mctx.strokeStyle = '#b7c1c9';
+    mctx.lineWidth = 1;
+    mctx.beginPath();
+    mctx.moveTo(cx - availR - 18, cy); mctx.lineTo(cx + availR + 18, cy);
+    mctx.moveTo(cx, cy - availR - 18); mctx.lineTo(cx, cy + availR + 18);
+    mctx.stroke();
+    mctx.fillStyle = '#5c6b76';
+    mctx.font = '600 11px -apple-system,Segoe UI,Roboto,sans-serif';
+    mctx.textAlign='center';
+    mctx.fillText('X', cx + availR + 26, cy + 4);
+    mctx.fillText('Y', cx, cy - availR - 24);
+    drawArrowHead(mctx, cx+availR+16, cy, 0, 6, '#b7c1c9');
+    drawArrowHead(mctx, cx, cy-availR-16, -Math.PI/2, 6, '#b7c1c9');
+
+    // rotation direction indicator (curved arrow)
+    const rotR = availR + 8;
+    mctx.strokeStyle = '#f2960c';
+    mctx.lineWidth = 2;
+    mctx.beginPath();
+    mctx.arc(cx, cy, rotR, -0.35, 1.15);
+    mctx.stroke();
+    const endAngle = 1.15;
+    drawArrowHead(mctx, cx+rotR*Math.cos(endAngle), cy+rotR*Math.sin(endAngle), endAngle+Math.PI/2, 6, '#f2960c');
+
+    // particles
+    state.topScreenParticles = [];
+    state.particles.forEach((p, i) => {
+      const theta = p.theta0 + state.omega * state.simTime;
+      const coords = calculateParticleCoordinates(p.r, theta);
+      const px = cx + coords.x*scale;
+      const py = cy - coords.y*scale; // screen y inverted
+      const selected = (i === state.selectedIndex);
+      mctx.beginPath();
+      mctx.arc(px, py, selected?6:3.4, 0, Math.PI*2);
+      mctx.fillStyle = selected ? '#e2560f' : '#0d5aa7';
+      mctx.fill();
+      if(selected){
+        mctx.lineWidth = 1.5;
+        mctx.strokeStyle = '#7a3405';
+        mctx.stroke();
+      }
+      state.topScreenParticles.push({x:px, y:py, ref:p, index:i});
+    });
+
+    // selected particle: radius line, coordinate projections, velocity vector
+    const sel = state.particles[state.selectedIndex];
+    if(sel){
+      const theta = sel.theta0 + state.omega*state.simTime;
+      const coords = calculateParticleCoordinates(sel.r, theta);
+      const px = cx + coords.x*scale, py = cy - coords.y*scale;
+
+      // radius line from axis
+      mctx.strokeStyle = '#0d5aa7';
+      mctx.setLineDash([3,3]);
+      mctx.lineWidth = 1.2;
+      mctx.beginPath();
+      mctx.moveTo(cx, cy); mctx.lineTo(px, py);
+      mctx.stroke();
+      // x, y projection dashed guides
+      mctx.strokeStyle = '#8a97a1';
+      mctx.beginPath();
+      mctx.moveTo(px, py); mctx.lineTo(px, cy);
+      mctx.moveTo(px, py); mctx.lineTo(cx, py);
+      mctx.stroke();
+      mctx.setLineDash([]);
+
+      // velocity vector, tangent to circle: direction (-sinθ, cosθ)
+      const v = calculateTangentialVelocity(state.omega, sel.r);
+      const vScale = 5.5; // px per (m/s)
+      const dirX = -Math.sin(theta), dirY = Math.cos(theta);
+      const vLen = Math.min(v*vScale, 60);
+      const vx = px + dirX*vLen, vy = py - dirY*vLen;
+      mctx.strokeStyle = '#e2560f';
+      mctx.lineWidth = 2.2;
+      mctx.beginPath();
+      mctx.moveTo(px, py); mctx.lineTo(vx, vy);
+      mctx.stroke();
+      drawArrowHead(mctx, vx, vy, Math.atan2(vy-py, vx-px), 7, '#e2560f');
+
+      mctx.fillStyle = '#26333d';
+      mctx.font = '600 10.5px -apple-system,Segoe UI,Roboto,sans-serif';
+      mctx.textAlign = 'left';
+      mctx.fillText('P(x,y) = (' + coords.x.toFixed(2) + ', ' + coords.y.toFixed(2) + ')', 20, TOP_VIEW_H + 10);
+    }
+  }
+
+  /* ---------- SIDE VIEW (container cross-section, free surface, particles) ---------- */
+  function drawSideView(){
+    const padX = 90, padTop = SIDE_VIEW_TOP + 20, padBottom = 46;
+    const availW = CW - padX*2;
+    const availH = CH - padTop - padBottom;
+    const scale = Math.min(availW/(2*R_SCALE_MAX), availH/TANK_WALL_HEIGHT);
+
+    const centerX = CW/2;
+    const bottomY = CH - padBottom;
+    const topY = bottomY - TANK_WALL_HEIGHT*scale;
+
+    const { omega, R, h0, g } = state;
+    const leftWallX = centerX - R*scale;
+    const rightWallX = centerX + R*scale;
+
+    // axis of rotation (dashed vertical line through center)
+    mctx.strokeStyle = '#9aa7b0';
+    mctx.setLineDash([5,4]);
+    mctx.lineWidth = 1.3;
+    mctx.beginPath();
+    mctx.moveTo(centerX, topY-14);
+    mctx.lineTo(centerX, bottomY+22);
+    mctx.stroke();
+    mctx.setLineDash([]);
+    mctx.fillStyle = '#5c6b76';
+    mctx.font = '600 11px -apple-system,Segoe UI,Roboto,sans-serif';
+    mctx.textAlign='center';
+    mctx.fillText('Axis of Rotation', centerX, bottomY+38);
+
+    // free surface curve points (clamped at 0 -> shows air-core if zc<0)
+    const N = 60;
+    const surfPts = [];
+    for(let i=0;i<=N;i++){
+      const r = -R + (2*R)*(i/N);
+      const z = Math.max(0, calculateSurfaceHeight(Math.abs(r), omega, R, h0, g));
+      surfPts.push({ x: centerX + r*scale, y: bottomY - z*scale, z });
+    }
+
+    // liquid fill polygon
+    mctx.beginPath();
+    mctx.moveTo(leftWallX, bottomY);
+    surfPts.forEach((p,i) => { if(i===0) mctx.lineTo(p.x,p.y); else mctx.lineTo(p.x,p.y); });
+    mctx.lineTo(rightWallX, bottomY);
+    mctx.closePath();
+    mctx.fillStyle = 'rgba(30,136,229,0.28)';
+    mctx.fill();
+
+    // free surface stroke
+    mctx.beginPath();
+    surfPts.forEach((p,i) => { if(i===0) mctx.moveTo(p.x,p.y); else mctx.lineTo(p.x,p.y); });
+    mctx.strokeStyle = '#0d5aa7';
+    mctx.lineWidth = 2.4;
+    mctx.stroke();
+
+    // container walls + bottom
+    mctx.strokeStyle = '#26333d';
+    mctx.lineWidth = 3;
+    mctx.beginPath();
+    mctx.moveTo(leftWallX, topY); mctx.lineTo(leftWallX, bottomY);
+    mctx.lineTo(rightWallX, bottomY); mctx.lineTo(rightWallX, topY);
+    mctx.stroke();
+
+    // rotation curved-arrow indicators just above surface
+    [-0.55, 0.55].forEach(frac => {
+      const r = frac*R;
+      const z = Math.max(0, calculateSurfaceHeight(Math.abs(r), omega, R, h0, g));
+      const cxA = centerX + r*scale;
+      const cyA = bottomY - z*scale - 22;
+      mctx.strokeStyle = '#f2960c';
+      mctx.lineWidth = 1.8;
+      mctx.beginPath();
+      mctx.arc(cxA, cyA, 12, 0.3, Math.PI*1.5);
+      mctx.stroke();
+      const ea = Math.PI*1.5;
+      drawArrowHead(mctx, cxA+12*Math.cos(ea), cyA+12*Math.sin(ea), ea+Math.PI/2, 5, '#f2960c');
+    });
+
+    // center height measurement (left of left wall)
+    drawVerticalMeasure(leftWallX - 34, bottomY, state.zc, scale, 'z_c', '#0d5aa7');
+    // wall height measurement (right of right wall)
+    drawVerticalMeasure(rightWallX + 34, bottomY, state.zw, scale, 'z_w', '#e2560f');
+
+    // radius measurement line (below container, from axis to wall)
+    const measY = bottomY + 20;
+    mctx.strokeStyle = '#26333d';
+    mctx.lineWidth = 1.2;
+    mctx.beginPath();
+    mctx.moveTo(centerX, measY); mctx.lineTo(rightWallX, measY);
+    mctx.stroke();
+    drawArrowHead(mctx, rightWallX, measY, 0, 5, '#26333d');
+    drawArrowHead(mctx, centerX, measY, Math.PI, 5, '#26333d');
+    mctx.fillStyle = '#26333d';
+    mctx.font = '600 11px -apple-system,Segoe UI,Roboto,sans-serif';
+    mctx.textAlign = 'center';
+    mctx.fillText('R = ' + R.toFixed(2) + ' m', (centerX+rightWallX)/2, measY + 16);
+
+    // particles inside liquid
+    state.mainScreenParticles = [];
+    state.particles.forEach((p, i) => {
+      const theta = p.theta0 + state.omega*state.simTime;
+      const x = p.r*Math.cos(theta);
+      const depthCue = Math.sin(theta); // -1..1, front/back cue
+      const px = centerX + x*scale;
+      const py = bottomY - (p.z||0)*scale;
+      const selected = (i===state.selectedIndex);
+      const rad = selected ? 6.5 : (3 + 1.6*(depthCue+1)/2);
+      const alpha = selected ? 1 : (0.45 + 0.45*(depthCue+1)/2);
+      mctx.beginPath();
+      mctx.arc(px, py, rad, 0, Math.PI*2);
+      mctx.fillStyle = selected ? 'rgba(226,86,15,0.95)' : `rgba(13,90,167,${alpha.toFixed(2)})`;
+      mctx.fill();
+      if(selected){
+        mctx.lineWidth = 1.6;
+        mctx.strokeStyle = '#7a3405';
+        mctx.stroke();
+      }
+      state.mainScreenParticles.push({x:px, y:py, index:i});
+    });
+
+    // tangential velocity arrow for selected particle (horizontal component visible in side view)
+    const sel = state.particles[state.selectedIndex];
+    if(sel){
+      const theta = sel.theta0 + state.omega*state.simTime;
+      const x = sel.r*Math.cos(theta);
+      const px = centerX + x*scale;
+      const py = bottomY - (sel.z||0)*scale;
+      const dxdt = -sel.r*state.omega*Math.sin(theta); // visible horizontal velocity component
+      const vArrowScale = 6;
+      const vx = px + Math.max(-70, Math.min(70, dxdt*vArrowScale));
+      mctx.strokeStyle = '#e2560f';
+      mctx.lineWidth = 2.2;
+      mctx.beginPath();
+      mctx.moveTo(px, py); mctx.lineTo(vx, py);
+      mctx.stroke();
+      drawArrowHead(mctx, vx, py, dxdt>=0?0:Math.PI, 6, '#e2560f');
+
+      const v = calculateTangentialVelocity(state.omega, sel.r);
+      mctx.fillStyle = '#7a3405';
+      mctx.font = '700 11px -apple-system,Segoe UI,Roboto,sans-serif';
+      mctx.textAlign = 'left';
+      mctx.fillText('v = ω·r = ' + v.toFixed(2) + ' m/s', px+8, py-10);
+    }
+
+    // labels for zc / zw text near surface curve
+    mctx.fillStyle = '#0d5aa7';
+    mctx.font = '600 10.5px -apple-system,Segoe UI,Roboto,sans-serif';
+    mctx.textAlign = 'right';
+  }
+
+  function drawVerticalMeasure(x, bottomY, zVal, scale, label, color){
+    const topPt = bottomY - Math.max(0,zVal)*scale;
+    mctx.strokeStyle = color;
+    mctx.lineWidth = 1.3;
+    mctx.beginPath();
+    mctx.moveTo(x, bottomY); mctx.lineTo(x, topPt);
+    mctx.stroke();
+    drawArrowHead(mctx, x, topPt, -Math.PI/2, 5, color);
+    drawArrowHead(mctx, x, bottomY, Math.PI/2, 5, color);
+    mctx.save();
+    mctx.translate(x-10, (bottomY+topPt)/2);
+    mctx.rotate(-Math.PI/2);
+    mctx.fillStyle = color;
+    mctx.font = '700 11px -apple-system,Segoe UI,Roboto,sans-serif';
+    mctx.textAlign = 'center';
+    mctx.fillText(label + ' = ' + zVal.toFixed(2) + ' m', 0, 0);
+    mctx.restore();
+  }
+
+  /* =====================================================================
+     9. CLICK-TO-SELECT PARTICLE
+  ===================================================================== */
+  function canvasPointFromEvent(evt){
+    const rect = mainCanvas.getBoundingClientRect();
+    const scaleX = mainCanvas.width / rect.width;
+    const scaleY = mainCanvas.height / rect.height;
+    const cx = (evt.clientX - rect.left) * scaleX;
+    const cy = (evt.clientY - rect.top) * scaleY;
+    return {x:cx, y:cy};
+  }
+  mainCanvas.addEventListener('click', (evt) => {
+    const pt = canvasPointFromEvent(evt);
+    let best = null, bestDist = 16;
+    state.mainScreenParticles.concat(state.topScreenParticles).forEach(sp => {
+      const d = Math.hypot(sp.x-pt.x, sp.y-pt.y);
+      if(d < bestDist){ bestDist = d; best = sp; }
+    });
+    if(best){
+      state.selectedIndex = best.index;
+      particleSelect.value = best.index;
+    }
+  });
+
+  /* =====================================================================
+     10. FREE SURFACE PROFILE GRAPH
+  ===================================================================== */
+  function drawGraph(){
+    const W = graphCanvas.width, H = graphCanvas.height;
+    gctx.clearRect(0,0,W,H);
+    const padL = 56, padR = 24, padT = 18, padB = 40;
+    const plotW = W-padL-padR, plotH = H-padT-padB;
+
+    const { omega, R, h0, g } = state;
+    const zc = state.zc, zw = state.zw;
+
+    // determine y range with headroom
+    const zMinRaw = Math.min(0, zc);
+    const zMaxRaw = Math.max(h0, zw) ;
+    const pad = Math.max(0.15, (zMaxRaw - zMinRaw) * 0.15);
+    const zMin = zMinRaw - pad;
+    const zMax = zMaxRaw + pad;
+
+    function xPix(r){ return padL + (r/R)*plotW; }
+    function yPix(z){ return padT + (1 - (z-zMin)/(zMax-zMin))*plotH; }
+
+    // axes
+    gctx.strokeStyle = '#b7c1c9';
+    gctx.lineWidth = 1;
+    gctx.beginPath();
+    gctx.moveTo(padL, padT); gctx.lineTo(padL, padT+plotH); gctx.lineTo(padL+plotW, padT+plotH);
+    gctx.stroke();
+
+    gctx.fillStyle = '#5c6b76';
+    gctx.font = '600 11px -apple-system,Segoe UI,Roboto,sans-serif';
+    gctx.textAlign = 'center';
+    gctx.fillText('r (m)', padL+plotW/2, H-10);
+    gctx.save();
+    gctx.translate(16, padT+plotH/2);
+    gctx.rotate(-Math.PI/2);
+    gctx.fillText('z (m)', 0, 0);
+    gctx.restore();
+
+    // tick labels
+    gctx.textAlign = 'right';
+    gctx.font = '11px -apple-system,Segoe UI,Roboto,sans-serif';
+    for(let i=0;i<=4;i++){
+      const zv = zMin + (zMax-zMin)*i/4;
+      const y = yPix(zv);
+      gctx.fillText(zv.toFixed(2), padL-6, y+4);
+      gctx.strokeStyle = '#eef2f5';
+      gctx.beginPath(); gctx.moveTo(padL, y); gctx.lineTo(padL+plotW, y); gctx.stroke();
+    }
+    gctx.textAlign = 'center';
+    for(let i=0;i<=4;i++){
+      const rv = R*i/4;
+      const x = xPix(rv);
+      gctx.fillText(rv.toFixed(2), x, padT+plotH+16);
+    }
+
+    // curve
+    gctx.beginPath();
+    const N = 80;
+    for(let i=0;i<=N;i++){
+      const r = R*i/N;
+      const z = calculateSurfaceHeight(r, omega, R, h0, g);
+      const x = xPix(r), y = yPix(z);
+      if(i===0) gctx.moveTo(x,y); else gctx.lineTo(x,y);
+    }
+    gctx.strokeStyle = '#0d5aa7';
+    gctx.lineWidth = 2.4;
+    gctx.stroke();
+
+    // center point
+    drawGraphMarker(xPix(0), yPix(zc), '#0d5aa7', 'Center');
+    // wall point
+    drawGraphMarker(xPix(R), yPix(zw), '#e2560f', 'Wall');
+    // selected particle projected r
+    const sel = state.particles[state.selectedIndex];
+    if(sel){
+      const zAtR = calculateSurfaceHeight(sel.r, omega, R, h0, g);
+      const px = xPix(sel.r), py = yPix(zAtR);
+      gctx.strokeStyle = '#f2960c';
+      gctx.setLineDash([3,3]);
+      gctx.beginPath();
+      gctx.moveTo(px, padT+plotH); gctx.lineTo(px, py);
+      gctx.stroke();
+      gctx.setLineDash([]);
+      drawGraphMarker(px, py, '#f2960c', 'Particle');
+    }
+  }
+  function drawGraphMarker(x,y,color,label){
+    gctx.beginPath();
+    gctx.arc(x,y,5,0,Math.PI*2);
+    gctx.fillStyle = color;
+    gctx.fill();
+    gctx.strokeStyle = '#fff';
+    gctx.lineWidth = 1.5;
+    gctx.stroke();
+    gctx.fillStyle = color;
+    gctx.font = '600 10.5px -apple-system,Segoe UI,Roboto,sans-serif';
+    gctx.textAlign = 'left';
+    gctx.fillText(label, x+8, y-6);
+  }
+
+  /* =====================================================================
+     11. ANIMATION LOOP
+  ===================================================================== */
+  function frame(ts){
+    if(state.playing){
+      if(state.lastFrame === null) state.lastFrame = ts;
+      const dt = (ts - state.lastFrame)/1000;
+      state.lastFrame = ts;
+      state.simTime += dt * state.speed;
+    } else {
+      state.lastFrame = null;
+    }
+    renderMain();
+    updateSelectedParticleDashboard();
+    requestAnimationFrame(frame);
+  }
+
+  /* =====================================================================
+     12. INIT
+  ===================================================================== */
+  onGeometryChange();
+  onParamChange();
+  requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview — Bernoulli's Theorem | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Bernoulli's Theorem Experiment" data-subtitle="Verification of conservation of mechanical energy in flowing fluid." data-tab="Overview" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Experiment Overview</h2></div>
+    <div class="card-body">
+      <p><b>Aim:</b> To verify Bernoulli's Theorem.</p>
+      <p>Bernoulli's theorem states that for an ideal, steady, incompressible, inviscid fluid flowing along a streamline, the sum of pressure head, velocity head, and elevation head remains constant. In this virtual laboratory, water flows through a 700 mm transparent acrylic variable-area channel fitted with <b>11 vertical piezometer tubes</b> and a <b>stagnation tube</b>.</p>
+      <p><b>Why it matters:</b> Bernoulli's equation forms the foundation of pipe flow analysis, Venturimeters, orifice meters, Pitot tubes, and aerodynamic lift.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Variable-Area Channel Behavior</h2></div>
+    <div class="card-body">
+      <svg viewBox="0 0 680 150" style="width:100%; height:auto; display:block; margin-bottom:14px;" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="30,30 160,30 340,56 520,30 650,30 650,110 520,110 340,84 160,110 30,110" fill="#e0f2fe" stroke="#122b3d" stroke-width="2"/>
+        <line x1="45" y1="70" x2="635" y2="70" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 6"/>
+        <text x="95" y="20" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="11" fill="#0c4a6e">Wider Inlet</text>
+        <text x="340" y="20" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="11" fill="#dc2626">Narrow Throat</text>
+        <text x="585" y="20" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="11" fill="#0c4a6e">Diverging Outlet</text>
+        <text x="95" y="132" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#475569">Low v · High P</text>
+        <text x="340" y="132" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#dc2626">High v · Low P</text>
+        <text x="585" y="132" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#475569">Pressure Recovers*</text>
+      </svg>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="lab">Pressure Head</div>
+          <div class="val">P / (ρg)</div>
+          <div class="hint" style="color:#bfe4f7; margin-top:4px;">Static pressure energy measured directly by the 11 piezometer water columns.</div>
+        </div>
+        <div class="spec-item">
+          <div class="lab">Velocity Head</div>
+          <div class="val">v² / (2g)</div>
+          <div class="hint" style="color:#bfe4f7; margin-top:4px;">Kinetic energy per unit weight; rises sharply at the narrow throat.</div>
+        </div>
+        <div class="spec-item">
+          <div class="lab">Elevation Head</div>
+          <div class="val">z</div>
+          <div class="hint" style="color:#bfe4f7; margin-top:4px;">Potential energy height of the channel centreline above the chosen datum.</div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:12px;">*In real diverging sections, pressure recovery is partially reduced by wall friction and minor expansion losses.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">00</span>Manual Specifications &amp; Learning Outcomes</h2></div>
+    <div class="card-body">
+      <div class="spec-grid">
+        <div class="spec-item"><div class="lab">Channel Length</div><div class="val">700 mm (0.70 m)</div></div>
+        <div class="spec-item"><div class="lab">Channel Width</div><div class="val">0.05 m (50 mm)</div></div>
+        <div class="spec-item"><div class="lab">Manometric Tubes</div><div class="val">11 Piezometers</div></div>
+        <div class="spec-item"><div class="lab">Measuring Tank</div><div class="val">0.5 × 0.4 × 0.4 m</div></div>
+        <div class="spec-item"><div class="lab">Sump Tank</div><div class="val">1 × 0.5 × 0.4 m</div></div>
+      </div>
+      <p class="hint" style="margin-top:10px;"><b>Source note:</b> The manual prints inlet/outlet pipe diameter as 150 mm; verify against the physical apparatus before treating it as a confirmed rig measurement. Local channel heights across the 11 stations are not specified in the manual and are modeled as configurable simulation geometry.</p>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../../../../index.html">← Back: Lab Portal</a>
+    <a class="btn btn-primary" href="../../Theory/html/index.html">Next: Aim &amp; Theory →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula — Cylindrical Forced Vortex | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Cylindrical Forced Vortex Experiment" data-subtitle="Formation of a paraboloidal free surface in a rotating cylindrical vessel." data-tab="Formula" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>Governing Equations</h2></div>
+    <div class="card-body">
+      <div class="formula-box">ω = (2π · N) / 60 &nbsp;|&nbsp; v(r) = ω · r &nbsp;|&nbsp; v<sub>max</sub> = ω · R</div>
+      <div class="formula-box">Δh = z<sub>w</sub> − z<sub>c</sub> = (ω² · R²) / (2g)</div>
+      <div class="formula-box">z<sub>c</sub> = h₀ − (ω² · R²) / (4g) &nbsp;|&nbsp; z<sub>w</sub> = h₀ + (ω² · R²) / (4g)</div>
+      <ul class="defs">
+        <li><b>ω</b> = angular velocity (rad/s); <b>N</b> = rotational speed (rpm)</li>
+        <li><b>R</b> = internal radius of cylindrical vessel (m); <b>r</b> = radial position (m)</li>
+        <li><b>h₀</b> = initial static liquid height at rest (m)</li>
+        <li><b>z<sub>c</sub>, z<sub>w</sub></b> = free-surface height at centre (r = 0) and at wall (r = R) (m)</li>
+        <li><b>Δh</b> = paraboloid rise from centre to wall (m)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>Worked Example (Default Simulation Values)</h2></div>
+    <div class="card-body">
+      <ul class="defs">
+        <li><b>Given</b> R = 1.00 m, ω = 5.00 rad/s, h₀ = 1.50 m, g = 9.81 m/s².</li>
+        <li><b>Height Difference</b> Δh = (5.00² × 1.00²) / (2 × 9.81) = 25 / 19.62 = <b>1.2742 m</b></li>
+        <li><b>Centre &amp; Wall Heights</b> z<sub>c</sub> = 1.50 − 1.2742/2 = <b>0.8629 m</b>; &nbsp; z<sub>w</sub> = 1.50 + 1.2742/2 = <b>2.1371 m</b></li>
+        <li><b>Maximum Velocity</b> v<sub>max</sub> = 5.00 × 1.00 = <b>5.00 m/s</b> at the outer wall.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Theory/html/index.html">← Back: Aim &amp; Theory</a>
+    <a class="btn btn-primary" href="../../Setup/html/index.html">Next: Setup →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

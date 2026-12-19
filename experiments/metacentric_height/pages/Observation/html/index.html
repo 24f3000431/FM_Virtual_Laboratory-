@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observation &amp; Results — Metacentric Height | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+<style>
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;align-items:end;margin-bottom:12px;}
+  .field label{display:block;font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);margin-bottom:4px;text-transform:uppercase;}
+  .field input{width:100%;padding:8px 9px;border:1px solid var(--line-strong);border-radius:8px;font-family:var(--font-mono);font-size:0.82rem;}
+  .msg-inline{font-size:0.82rem;margin-top:8px;display:none;padding:8px 12px;border-radius:8px;}
+  .msg-inline.show{display:block;}
+  .msg-inline.warn{background:var(--amber-bg);color:var(--amber);}
+  .msg-inline.ok{background:var(--success-bg);color:var(--success);}
+  .charts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media(max-width:980px){.charts-grid{grid-template-columns:1fr;}}
+  .chart-box{background:#fafdff;border:1px solid var(--line);border-radius:10px;padding:10px;}
+  .chart-box h3{margin:0 0 6px;font-size:0.85rem;}
+</style>
+</head>
+<body data-title="Metacentric Height Experiment" data-subtitle="Determination of metacentric height and initial static stability of a floating body." data-tab="Observation" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head">
+      <h2><span class="num">05</span>Observation Table</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn" id="clearAllBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="field"><label>w (kg)</label><input type="number" id="mWSmall" step="0.05" value="0.30"></div>
+        <div class="field"><label>Total W (kg)</label><input type="number" id="mWTotal" step="0.10" value="6.00"></div>
+        <div class="field"><label>Distance x (m)</label><input type="number" id="mX" step="0.01" placeholder="0.08"></div>
+        <div class="field"><label>Vert. z_v (m)</label><input type="number" id="mZv" step="0.02" value="0.12"></div>
+        <div class="field"><label>Tilt θ (deg)</label><input type="number" id="mTheta" step="0.1" placeholder="2.8"></div>
+        <div><button class="btn btn-primary" id="addTrialBtn">+ Add Trial</button></div>
+      </div>
+      <div class="msg-inline" id="obsMsg"></div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>S.No.</th><th>w (kg)</th><th>W (kg)</th><th>Distance x (m)</th><th>Tilt θ (deg)</th><th>GM = wx/(W tanθ) (m)</th><th>Action</th></tr>
+          </thead>
+          <tbody id="obsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">05</span>Stability Graphs &amp; Zero-Angle Extrapolation</h2></div>
+    <div class="card-body">
+      <div class="charts-grid">
+        <div class="chart-box"><h3>1. GM vs. Heel Angle |θ|</h3><svg id="obsG1" style="width:100%;height:auto;display:block;"></svg></div>
+        <div class="chart-box"><h3>2. Heel Angle θ vs. Displacement x</h3><svg id="obsG2" style="width:100%;height:auto;display:block;"></svg></div>
+        <div class="chart-box"><h3>3. GM vs. Vertical Weight z<sub>v</sub></h3><svg id="obsG3" style="width:100%;height:auto;display:block;"></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">05</span>Results &amp; Discussion</h2></div>
+    <div class="card-body">
+      <div class="spec-grid" style="margin-bottom:14px;">
+        <div class="spec-item"><div class="lab">Valid Trials</div><div class="val" id="statTrials">0</div></div>
+        <div class="spec-item"><div class="lab">Average GM</div><div class="val" id="statAvgGM">—</div></div>
+        <div class="spec-item"><div class="lab">Zero-Angle GM(0)</div><div class="val" id="statZeroGM">—</div></div>
+        <div class="spec-item"><div class="lab">Avg |Heel Angle|</div><div class="val" id="statAvgTheta">—</div></div>
+        <div class="spec-item"><div class="lab">Stability</div><div class="val" id="statStab">—</div></div>
+      </div>
+      <div id="conclusionBox" style="background:#f7fcff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:0.9rem; margin-bottom:14px;"></div>
+      <ul class="defs">
+        <li><b>Raising KG reduces GM</b> Because GM = KB + BM − KG, raising the vertical sliding weight raises KG and lowers GM.</li>
+        <li><b>Large-angle limitation</b> Small-angle metacentric theory assumes fixed M and linear sinθ ≈ tanθ; large angles require nonlinear hydrostatic curves.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Procedure/html/index.html">← Back: Procedure</a>
+    <a class="btn btn-primary" href="../../Simulation/html/index.html">Next: Open Simulation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+<script src="../../../simulation/config.js"></script>
+<script src="../../../simulation/physics.js"></script>
+<script src="../../../simulation/observations.js"></script>
+<script src="../../../simulation/charts.js"></script>
+<script src="../js/observation-page.js"></script>
+</body>
+</html>

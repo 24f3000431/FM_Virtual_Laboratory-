@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procedure — Cylindrical Forced Vortex | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Cylindrical Forced Vortex Experiment" data-subtitle="Formation of a paraboloidal free surface in a rotating cylindrical vessel." data-tab="Procedure" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">04</span>Physical Laboratory Procedure</h2></div>
+    <div class="card-body">
+      <ol class="steps">
+        <li>Ensure the cylindrical vessel is clean and fill it with water up to the desired static liquid height (h₀), measured using the point gauge at rest.</li>
+        <li>Switch ON the motor and gradually increase the speed using the speed-control knob.</li>
+        <li>Allow the flow to reach steady state so the liquid rotates as a rigid body along with the vessel.</li>
+        <li>Note the rotational speed N (rpm) from the digital tachometer and convert it to angular velocity, ω = 2πN/60.</li>
+        <li>Using the point gauge, measure the liquid surface height at the wall (z_w) and at the centre (z_c).</li>
+        <li>Record the height difference, Δh = z_w − z_c.</li>
+        <li>Repeat steps 2–6 for 5 to 6 different rotational speeds.</li>
+        <li>Gradually reduce the speed to zero and switch OFF the motor.</li>
+        <li>Tabulate all readings and compare measured Δh with the theoretical value Δh = ω²R²/(2g).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">04</span>Virtual Simulation Procedure</h2></div>
+    <div class="card-body">
+      <ol class="steps sim">
+        <li>Set the <b>Cylinder Radius (R)</b> and <b>Initial Liquid Height (h₀)</b> using the sliders or number boxes.</li>
+        <li>Click <b>▶ Start</b> to spin the cylinder and observe fluid particles orbiting about the axis of rotation.</li>
+        <li>Adjust the <b>Angular Velocity (ω)</b> slider and watch the free surface reshape into a paraboloid in real time.</li>
+        <li>Click any particle in the top view or side view to inspect its radius and tangential velocity (v = ωr).</li>
+        <li>Read Centre Height (z_c), Wall Height (z_w), Height Difference (Δh), and v_max from Live Results.</li>
+        <li>Log multiple trials on the Observation tab to plot Δh vs. ω² and complete the Knowledge Check Quiz.</li>
+      </ol>
+      <a class="btn btn-primary" style="margin-top:6px;" href="../../Simulation/html/index.html">▶ Try it in the Simulation</a>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Setup/html/index.html">← Back: Setup</a>
+    <a class="btn btn-primary" href="../../Observation/html/index.html">Next: Observation &amp; Quiz →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

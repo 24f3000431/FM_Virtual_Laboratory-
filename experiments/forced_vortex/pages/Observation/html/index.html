@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observation &amp; Quiz — Cylindrical Forced Vortex | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+<style>
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;align-items:end;margin-bottom:12px;}
+  .field label{display:block;font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);margin-bottom:4px;text-transform:uppercase;}
+  .field input{width:100%;padding:8px 9px;border:1px solid var(--line-strong);border-radius:8px;font-family:var(--font-mono);font-size:0.82rem;}
+  .msg-inline{font-size:0.82rem;margin-top:8px;display:none;padding:8px 12px;border-radius:8px;}
+  .msg-inline.show{display:block;}
+  .msg-inline.warn{background:var(--amber-bg);color:var(--amber);}
+  .msg-inline.ok{background:var(--success-bg);color:var(--success);}
+  .q-item{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fafdff;}
+  .q-item.correct{border-color:var(--success);background:#eef9f2;}
+  .q-item.incorrect{border-color:var(--danger);background:#fbeeee;}
+  .q-title{font-size:0.9rem;margin-bottom:8px;}
+  .q-options{display:grid;gap:6px;}
+  .q-option{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font-size:0.84rem;}
+  .q-option.picked{border-color:var(--sky-mid);background:#eaf8ff;}
+  .q-option.reveal-correct{border-color:var(--success);background:#dcfce7;}
+  .q-feedback{display:none;margin-top:6px;font-size:0.8rem;font-weight:600;}
+  .q-feedback.show{display:block;}
+  .q-feedback.ok{color:var(--success);}
+  .q-feedback.bad{color:var(--danger);}
+</style>
+</head>
+<body data-title="Cylindrical Forced Vortex Experiment" data-subtitle="Formation of a paraboloidal free surface in a rotating cylindrical vessel." data-tab="Observation" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head">
+      <h2><span class="num">05</span>Observation Table</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn" id="clearAllBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="field"><label>ω (rad/s)</label><input type="number" id="mOmega" step="0.5" value="5.0"></div>
+        <div class="field"><label>Radius R (m)</label><input type="number" id="mR" step="0.1" value="1.0"></div>
+        <div class="field"><label>Static h₀ (m)</label><input type="number" id="mH0" step="0.1" value="1.5"></div>
+        <div class="field"><label>Centre z_c (m)</label><input type="number" id="mZc" step="0.01" placeholder="0.863"></div>
+        <div class="field"><label>Wall z_w (m)</label><input type="number" id="mZw" step="0.01" placeholder="2.137"></div>
+        <div><button class="btn btn-primary" id="addTrialBtn">+ Add Trial</button></div>
+      </div>
+      <div class="msg-inline" id="obsMsg"></div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial</th><th>ω (rad/s)</th><th>R (m)</th><th>h₀ (m)</th><th>z<sub>c</sub> (m)</th>
+              <th>z<sub>w</sub> (m)</th><th>Δh<sub>meas</sub> (m)</th><th>Δh<sub>theo</sub> (m)</th><th>Error</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="obsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">05</span>Free-Surface Verification Graph (Δh vs. ω²)</h2></div>
+    <div class="card-body">
+      <svg id="fvGraph" style="width:100%; max-width:620px; height:auto; display:block; margin:0 auto;"></svg>
+      <p class="hint" style="text-align:center; margin-top:8px;">Dashed line = theoretical Δh = ω²R²/(2g) for active vessel radius R.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2><span class="num">05</span>Knowledge Check Quiz (8 Questions)</h2>
+      <span id="quizScoreBadge" style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:var(--sky-dark);">0 / 8 answered</span>
+    </div>
+    <div class="card-body">
+      <div id="quizList"></div>
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="btn btn-primary" id="btnCheck">Check Answers</button>
+        <button class="btn" id="btnRetry">Reset Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Procedure/html/index.html">← Back: Procedure</a>
+    <a class="btn btn-primary" href="../../Simulation/html/index.html">Next: Open Simulation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+<script src="../../../simulation/physics.js"></script>
+<script src="../../../simulation/observation.js"></script>
+<script src="../js/observation-page.js"></script>
+</body>
+</html>

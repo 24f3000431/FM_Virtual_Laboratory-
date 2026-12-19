@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orifice Meter — Interactive Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../shared/css/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brandblock">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+          <path d="M3 8h18M3 16h18M12 6v4M12 14v4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Fluid Mechanics Lab · Digital Simulation</div>
+        <h1>Orifice Meter Test Rig</h1>
+        <div class="subtitle">Flow measurement using differential pressure and determination of C<sub>d</sub></div>
+      </div>
+    </div>
+    <div class="eyebrow">d₁ = 2.5 cm · d₂ = 1.5 cm · A<sub>t</sub> = 900 cm²</div>
+  </header>
+
+  <div class="status-strip" id="statusStrip">
+    <span class="step-badge" id="stepBadge">OFF</span>
+    <span id="stepText">Switch <strong>Main Power</strong> ON to energize the Orifice Meter rig.</span>
+  </div>
+
+  <!-- ===== REGION A & B ===== -->
+  <div class="sim-grid">
+
+    <!-- REGION A: APPARATUS VISUALIZATION -->
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="num">A</span> Apparatus Visualization</h2>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="scaleToggleBtn">Hide Scale</button>
+          <button class="btn btn-sm" id="checkRefBtn" disabled>Check Reference</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="apparatus-stage">
+          <svg class="apparatus-svg" id="apparatusSvg"></svg>
+        </div>
+        <div class="note-bar" id="refReadout" style="min-height:18px; color:var(--sky-dark); font-family:var(--font-mono);"></div>
+        <div class="note-bar">
+          <b>Educational Simulation Note:</b> Pipeline flow is a qualitative visualization (not CFD). Calibration uses an assumed reference C<sub>d</sub> = 0.62 to drive consistent manometer &amp; tank physics; your experimental C<sub>d</sub> is calculated strictly from Q<sub>act</sub>/Q<sub>th</sub>.
+        </div>
+      </div>
+    </div>
+
+    <!-- REGION B: CONTROL PANEL -->
+    <div class="ctrl-stack">
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B1</span> Power &amp; Flow Controls</h2></div>
+        <div class="card-body">
+          <div class="ctrl-group toggle-pair">
+            <div class="toggle-box"><span>Main Power</span><button class="switch-btn" id="powerBtn">OFF</button></div>
+            <div class="toggle-box"><span>Pump</span><button class="switch-btn" id="pumpBtn" disabled>OFF</button></div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Regulating Valve Opening</span><b id="valveVal">0%</b></div>
+            <input type="range" class="hud-slider" id="valveSlider" min="0" max="100" value="0" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B2</span> Manual Manometer Reading</h2></div>
+        <div class="card-body">
+          <div class="prop-row">
+            <div>
+              <div class="ctrl-title"><span>Left Limb h₁ (cm Hg)</span></div>
+              <input type="number" class="input-inline" id="h1Input" step="0.1" min="0" max="30" placeholder="e.g. 17.5">
+            </div>
+            <div>
+              <div class="ctrl-title"><span>Right Limb h₂ (cm Hg)</span></div>
+              <input type="number" class="input-inline" id="h2Input" step="0.1" min="0" max="30" placeholder="e.g. 12.5">
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn btn-primary btn-sm" id="recordManBtn">Record Readings</button>
+            <button class="btn btn-sm" id="calcRBtn">Calculate R</button>
+            <button class="btn btn-sm" id="calcHBtn">Calculate H</button>
+          </div>
+          <div class="note-bar" id="manCalcDisp">Enter h₁ &amp; h₂ from the scale and click Record Readings.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B3</span> Measuring Tank &amp; Stopwatch</h2></div>
+        <div class="card-body">
+          <div class="meas-readout-row">
+            <div class="lcd-chip"><div class="lab">Stopwatch</div><div class="val" id="swDisplay">0.0 s</div></div>
+            <div class="lcd-chip"><div class="lab">Tank Rise (Δy)</div><div class="val" id="riseDisp">0.00 cm</div></div>
+            <div class="lcd-chip"><div class="lab">Initial Level</div><div class="val" id="initLvlDisp">0.0 cm</div></div>
+            <div class="lcd-chip"><div class="lab">Final Level</div><div class="val" id="finalLvlDisp">0.0 cm</div></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="startBtn" disabled>▶ Start</button>
+            <button class="btn btn-sm" id="stopBtn" disabled>■ Stop</button>
+            <button class="btn btn-sm" id="resetMeasBtn" disabled>↺ Reset</button>
+            <button class="btn btn-success btn-sm" id="saveObsBtn" disabled>💾 Save Observation</button>
+          </div>
+          <div class="msg-inline" id="measMsg"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><span class="num">B4</span> Fluid &amp; Geometry Settings</h2>
+          <button class="btn btn-sm" id="resetDefaultsBtn">Reset Defaults</button>
+        </div>
+        <div class="card-body">
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Water Temperature</span><b id="tempVal">20 °C</b></div>
+            <input type="range" class="hud-slider" id="tempSlider" min="10" max="40" value="20" step="1">
+            <div class="prop-row">
+              <div class="prop-chip"><div class="lab">Water ρ</div><div class="val" id="rhoWDisp">998.2 kg/m³</div></div>
+              <div class="prop-chip"><div class="lab">Mercury ρ</div><div class="val" id="rhoHgDisp">13546 kg/m³</div></div>
+            </div>
+          </div>
+          <div class="prop-row-3">
+            <div><div class="ctrl-title"><span>d₁ (m)</span></div><input type="number" class="input-inline" id="d1Input" value="0.025" step="0.001" min="0.015" max="0.10"></div>
+            <div><div class="ctrl-title"><span>d₂ (m)</span></div><input type="number" class="input-inline" id="d2Input" value="0.015" step="0.001" min="0.005" max="0.05"></div>
+            <div><div class="ctrl-title"><span>Aₜ (m²)</span></div><input type="number" class="input-inline" id="tankAreaInput" value="0.09" step="0.01" min="0.02" max="1.0"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== REGION C: LIVE RESULTS DASHBOARD ===== -->
+  <div class="card sim-section">
+    <div class="card-head"><h2><span class="num">C</span> Live Calculation Dashboard</h2></div>
+    <div class="card-body">
+      <div class="results-grid">
+        <div class="res-tile"><div class="lab">Valve Opening</div><div class="val" id="dashValve">0%</div></div>
+        <div class="res-tile"><div class="lab">Diameter Ratio (β)</div><div class="val" id="dashBeta">0.600</div></div>
+        <div class="res-tile"><div class="lab">Mercury Diff (R)</div><div class="val" id="dashR">—</div></div>
+        <div class="res-tile"><div class="lab">Head (H)</div><div class="val" id="dashH">—</div></div>
+        <div class="res-tile"><div class="lab">Q actual (m³/s)</div><div class="val" id="dashQact">—</div></div>
+        <div class="res-tile"><div class="lab">Q theoretical (m³/s)</div><div class="val" id="dashQth">—</div></div>
+        <div class="res-tile"><div class="lab">C<sub>d</sub> = Q<sub>act</sub>/Q<sub>th</sub></div><div class="val" id="dashCd">—</div></div>
+      </div>
+      <div class="breakdown-box" id="calcBreakdown"></div>
+    </div>
+  </div>
+
+  <!-- ===== GRAPHS ===== -->
+  <div class="card sim-section">
+    <div class="card-head"><h2><span class="num">D</span> Experimental Analysis Graphs</h2></div>
+    <div class="card-body">
+      <div class="charts-grid">
+        <div class="chart-box"><h3>1. Q<sub>act</sub> vs. Differential Head H</h3><svg class="chart-svg" id="gQvsH"></svg></div>
+        <div class="chart-box"><h3>2. Q<sub>th</sub> vs. Q<sub>act</sub></h3><svg class="chart-svg" id="gQthVsQact"></svg></div>
+        <div class="chart-box"><h3>3. C<sub>d</sub> vs. Q<sub>act</sub></h3><svg class="chart-svg" id="gCdVsQact"></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OBSERVATION TABLE ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">E</span> Observation Table</h2>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn btn-sm" id="clearAllBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial</th><th>h₁ (cm)</th><th>h₂ (cm)</th><th>R (cm)</th><th>H (m H₂O)</th>
+              <th>Rise (cm)</th><th>Time (s)</th><th>Q<sub>act</sub> (m³/s)</th><th>Q<sub>th</sub> (m³/s)</th><th>C<sub>d</sub></th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="obsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="physics.js"></script>
+<script src="measurement.js"></script>
+<script src="observation.js"></script>
+<script src="charts.js"></script>
+<script src="controls.js"></script>
+<script src="apparatus.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

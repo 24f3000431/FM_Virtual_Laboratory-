@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observation &amp; Result — Venturimeter | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Venturimeter Experiment" data-subtitle="Sample readings and where C_d comes from" data-tab="Observation">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">05</span>General parameters</h2></div>
+    <div class="card-body">
+      <div class="spec-grid">
+        <div class="spec-item"><div class="lab">Inlet diameter (d₁)</div><div class="val">2.5 cm</div></div>
+        <div class="spec-item"><div class="lab">Throat diameter (d₂)</div><div class="val">1.5 cm</div></div>
+        <div class="spec-item"><div class="lab">SG manometer liquid (S<sub>m</sub>)</div><div class="val">13.6 (Hg)</div></div>
+        <div class="spec-item"><div class="lab">SG water (S<sub>w</sub>)</div><div class="val">1.0</div></div>
+        <div class="spec-item"><div class="lab">Tank area (A)</div><div class="val">0.09 m²</div></div>
+        <div class="spec-item"><div class="lab">Rise in tank level (y)</div><div class="val">0.02 m</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">05</span>Sample observation table</h2></div>
+    <div class="card-body">
+      <p class="hint">This is a worked reference set. Running the live Simulation generates and lets you export your own table.</p>
+      <div class="table-scroll">
+        <table id="obsTable">
+          <thead>
+            <tr>
+              <th colspan="2">Manometer readings of Hg (m × 10⁻²)</th>
+              <th rowspan="2">x = x₁ − x₂ (m × 10⁻²)</th>
+              <th rowspan="2">Head h (m of H₂O)</th>
+              <th rowspan="2">Time for 2 cm rise (s)</th>
+            </tr>
+            <tr><th>x₁</th><th>x₂</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>17.0</td><td>11.3</td><td>5.7 × 10⁻²</td><td>0.7182</td><td>3.97</td></tr>
+            <tr><td>16.6</td><td>11.6</td><td>5.0 × 10⁻²</td><td>0.6300</td><td>4.05</td></tr>
+            <tr><td>16.0</td><td>12.2</td><td>3.8 × 10⁻²</td><td>0.4788</td><td>4.80</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:10px;">Compute Q<sub>th</sub>, Q<sub>act</sub>, and C<sub>d</sub> per row using the formulas on the <a href="../../Formula/html/index.html">Formula &amp; Calculation</a> page.</p>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Procedure/html/index.html">← Back: Procedure</a>
+    <a class="btn btn-primary" href="../../Simulation/html/index.html">Next: Open Simulation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

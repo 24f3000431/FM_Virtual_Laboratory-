@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim &amp; Theory — Cylindrical Forced Vortex | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Cylindrical Forced Vortex Experiment" data-subtitle="Formation of a paraboloidal free surface in a rotating cylindrical vessel." data-tab="Theory" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>Aim &amp; Forced Vortex Theory</h2></div>
+    <div class="card-body">
+      <p><b>Aim:</b> To verify the paraboloidal free-surface equation of a cylindrical forced vortex and determine the height difference $\Delta h$ across rotational speeds.</p>
+      <p>A <b>forced vortex</b> is produced when an external torque continuously drives a fluid body so that every particle rotates with the same constant angular velocity $\omega$ (rigid-body rotation). Unlike a <i>free vortex</i> ($v \cdot r = \text{const}$), in a forced vortex tangential velocity increases linearly with radius:</p>
+      <div class="formula-box">v(r) = ω · r</div>
+      <p>Balancing the radial pressure gradient ($\partial p / \partial r = \rho \omega^2 r$) and vertical hydrostatic balance ($\partial p / \partial z = -\rho g$) along a constant-pressure free surface ($dp = 0$) yields a paraboloid of revolution:</p>
+      <div class="formula-box">z(r) = z<sub>c</sub> + (ω² · r²) / (2g)</div>
+      <p>By volume conservation of the incompressible liquid in a closed-bottom cylinder, the volume depressed near the centre equals the volume raised near the wall, so the static height $h_0$ lies halfway between $z_c$ and $z_w$.</p>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Overview/html/index.html">← Back: Overview</a>
+    <a class="btn btn-primary" href="../../Formula/html/index.html">Next: Formula &amp; Calculation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

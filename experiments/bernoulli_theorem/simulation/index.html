@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bernoulli's Theorem — Interactive Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../shared/css/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brandblock">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+          <path d="M3 7h5l4 3 4-3h5M3 17h5l4-3 4 3h5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Fluid Mechanics Lab · Digital Simulation</div>
+        <h1>Bernoulli's Theorem Test Rig</h1>
+        <div class="subtitle">11-station variable-area channel with piezometer tubes &amp; stagnation probe</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn" id="resetExpBtn">↺ Reset Experiment</button>
+    </div>
+  </header>
+
+  <div class="status-strip" id="statusStrip">
+    <span class="step-badge" id="stepBadge">OFF</span>
+    <span id="stepText">Switch <strong>Main Power</strong> ON to energize the Bernoulli test rig.</span>
+  </div>
+
+  <!-- ===== REGION A & B ===== -->
+  <div class="sim-grid">
+
+    <!-- REGION A: APPARATUS VISUALIZATION -->
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="num">A</span> Apparatus Visualization (Click any tube T1–T11)</h2>
+        <span class="hint">L = 700 mm · b = 50 mm · 11 Piezometers</span>
+      </div>
+      <div class="card-body">
+        <div class="apparatus-stage">
+          <svg class="apparatus-svg" id="apparatusSvg"></svg>
+        </div>
+        <div class="note-bar">
+          <b>Educational 1D Steady-Flow Model:</b> Uses continuity ($Q = A_i v_i$) across configurable assumed channel heights with an optional cumulative head-loss model (not a Navier–Stokes CFD solver). Stagnation tube (<b style="color:#b45309;">amber</b>) measures $h_p + h_v$.
+        </div>
+      </div>
+    </div>
+
+    <!-- REGION B: CONTROL PANEL -->
+    <div class="ctrl-stack">
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B1</span> Power &amp; Flow Controls</h2></div>
+        <div class="card-body">
+          <div class="ctrl-group toggle-pair">
+            <div class="toggle-box"><span>Main Power</span><button class="switch-btn" id="powerBtn">OFF</button></div>
+            <div class="toggle-box"><span>Pump</span><button class="switch-btn" id="pumpBtn" disabled>OFF</button></div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Bypass Valve</span><b id="bypassVal">100%</b></div>
+            <input type="range" class="hud-slider" id="bypassSlider" min="0" max="100" value="100" disabled>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Gate / Control Valve</span><b id="gateVal">0%</b></div>
+            <input type="range" class="hud-slider" id="gateSlider" min="0" max="100" value="0" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><span class="num">B2</span> Fluid &amp; Channel Geometry</h2>
+          <button class="btn btn-sm" id="resetGeomBtn">Reset Default</button>
+        </div>
+        <div class="card-body">
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Water Temperature</span><b id="tempVal">20 °C</b></div>
+            <input type="range" class="hud-slider" id="tempSlider" min="10" max="40" value="20" step="1">
+            <div class="prop-row">
+              <div class="prop-chip"><div class="lab">Density (ρ)</div><div class="val" id="rhoDisp">998.2 kg/m³</div></div>
+              <div class="prop-chip"><div class="lab">Viscosity (μ)</div><div class="val" id="muDisp">1.002 mPa·s</div></div>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Head-Loss Factor (0 = Ideal)</span><b id="lossVal">0.15</b></div>
+            <input type="range" class="hud-slider" id="lossSlider" min="0" max="50" value="15">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Manometer Fluctuation</span><b id="fluctVal">±2 mm</b></div>
+            <input type="range" class="hud-slider" id="fluctSlider" min="0" max="6" value="2">
+          </div>
+          <div class="prop-row">
+            <div>
+              <div class="ctrl-title"><span>Channel Width b (m)</span></div>
+              <input type="number" class="input-inline" id="widthInput" value="0.05" step="0.005" min="0.02" max="0.15">
+            </div>
+            <div>
+              <div class="ctrl-title"><span>Throat Height T6 (m)</span></div>
+              <input type="number" class="input-inline" id="throatHeightInput" value="0.020" step="0.002" min="0.01" max="0.045">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B3</span> Measuring Tank &amp; Stopwatch</h2></div>
+        <div class="card-body">
+          <div class="meas-readout-row">
+            <div class="lcd-chip"><div class="lab">Stopwatch</div><div class="val" id="swDisplay">0.0 s</div></div>
+            <div class="lcd-chip"><div class="lab">Tank Rise</div><div class="val" id="tankRiseDisplay">0.0 mm</div></div>
+            <div class="lcd-chip"><div class="lab">Volume</div><div class="val" id="tankVolDisplay">0.00 L</div></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="startBtn" disabled>▶ Start Collection</button>
+            <button class="btn btn-sm" id="stopBtn" disabled>■ Stop</button>
+            <button class="btn btn-sm" id="resetMeasBtn" disabled>↺ Reset</button>
+            <button class="btn btn-success btn-sm" id="saveObsBtn" disabled>💾 Save Observation</button>
+          </div>
+          <div class="msg-inline" id="measMsg"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== REGION C: LIVE ENERGY DASHBOARD ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">C</span> Live Energy Dashboard</h2>
+      <span class="hint">Stagnation Head: <b id="stagReadout">—</b></span>
+    </div>
+    <div class="card-body">
+      <div class="results-grid">
+        <div class="res-tile"><div class="lab">Discharge (Q)</div><div class="val"><span id="dashQ">0.000</span> <span style="font-size:0.65rem;">m³/s</span></div></div>
+        <div class="res-tile"><div class="lab">Selected Station</div><div class="val" id="dashStn">T6</div></div>
+        <div class="res-tile"><div class="lab">Local Velocity (v)</div><div class="val"><span id="dashV">0.000</span> <span style="font-size:0.65rem;">m/s</span></div></div>
+        <div class="res-tile"><div class="lab">Pressure Head (hp)</div><div class="val"><span id="dashHp">0.0000</span> <span style="font-size:0.65rem;">m</span></div></div>
+        <div class="res-tile"><div class="lab">Velocity Head (hv)</div><div class="val"><span id="dashHv">0.0000</span> <span style="font-size:0.65rem;">m</span></div></div>
+        <div class="res-tile"><div class="lab">Elevation Head (z)</div><div class="val"><span id="dashHz">0.150</span> <span style="font-size:0.65rem;">m</span></div></div>
+        <div class="res-tile"><div class="lab">Total Head (H)</div><div class="val"><span id="dashH">0.0000</span> <span style="font-size:0.65rem;">m</span></div></div>
+        <div class="res-tile"><div class="lab">Mean Total Head</div><div class="val"><span id="dashMeanH">0.0000</span> <span style="font-size:0.65rem;">m</span></div></div>
+        <div class="res-tile"><div class="lab">Total-Head Variation</div><div class="val" style="font-size:0.95rem;" id="dashVarH">0.0000 m</div></div>
+      </div>
+      <div class="compare-bar" id="compareSummary"></div>
+    </div>
+  </div>
+
+  <!-- ===== LIVE ENERGY CHARTS ===== -->
+  <div class="card sim-section">
+    <div class="card-head"><h2><span class="num">D</span> Live Energy-Head Profiles (T1–T11)</h2></div>
+    <div class="card-body">
+      <div class="charts-grid">
+        <div class="chart-box"><h3>1. Pressure Head (P/ρg)</h3><svg class="chart-svg" id="gPressure"></svg></div>
+        <div class="chart-box"><h3>2. Velocity Head (v²/2g)</h3><svg class="chart-svg" id="gVelocity"></svg></div>
+        <div class="chart-box"><h3>3. Total Head (Dashed = Ideal, Solid = Actual)</h3><svg class="chart-svg" id="gTotal"></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ALL 11 STATIONS LIVE TABLE & SAVED TRIALS ===== -->
+  <div class="card sim-section">
+    <div class="card-head"><h2><span class="num">E</span> Live Station Readings (Click any row to inspect)</h2></div>
+    <div class="card-body">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Tube</th><th>Height y (m)</th><th>Area A (m²)</th><th>P/(ρg) (m)</th>
+              <th>Velocity v (m/s)</th><th>v²/(2g) (m)</th><th>Elevation z (m)</th><th>Total Head H (m)</th>
+            </tr>
+          </thead>
+          <tbody id="stationTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">F</span> Saved Experimental Trials</h2>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn btn-sm" id="clearTrialsBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Trial</th><th>Volume (L)</th><th>Time (s)</th><th>Discharge (m³/s)</th><th>Mean Total Head (m)</th><th>Head Variation</th><th>Action</th></tr>
+          </thead>
+          <tbody id="savedTrialsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="geometry.js"></script>
+<script src="physics.js"></script>
+<script src="measurement.js"></script>
+<script src="charts.js"></script>
+<script src="observation.js"></script>
+<script src="controls.js"></script>
+<script src="apparatus.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

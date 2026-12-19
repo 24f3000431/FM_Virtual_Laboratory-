@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim &amp; Theory — Orifice Meter | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Orifice Meter Experiment" data-subtitle="Flow measurement using differential pressure and determination of coefficient of discharge." data-tab="Theory" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>A &amp; B. Aim &amp; Introduction</h2></div>
+    <div class="card-body">
+      <p><b>Aim:</b> To determine the coefficient of discharge of an Orifice Meter.</p>
+      <p>An Orifice Meter is a simple, cost-effective flow-measuring device installed in closed pipelines. Unlike a Venturimeter, which uses smooth converging and diverging cones, an Orifice Meter uses a thin, sharp-edged circular plate with a concentric hole.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>C, D &amp; E. Construction, Working Principle &amp; Pressure Variation</h2></div>
+    <div class="card-body">
+      <p>The assembly consists of a 2.5 cm internal-diameter pipe fitted with a 1.5 cm sharp-edged concentric orifice plate, an upstream pressure tapping, a downstream pressure tapping, and a differential mercury U-tube manometer.</p>
+      <p>Applying <b>Bernoulli's theorem</b> and the <b>continuity equation</b> ($a_1 v_1 = a_2 v_2$) between the upstream pipe section and the orifice throat shows that as the flow area contracts, velocity increases and static pressure decreases. The resulting pressure difference produces a measurable mercury column difference $R = |h_1 - h_2|$ in the U-tube manometer.</p>
+      <div class="formula-box">C<sub>d</sub> = Q<sub>actual</sub> / Q<sub>theoretical</sub></div>
+      <p><b>Actual vs. Theoretical Discharge:</b> Theoretical discharge assumes ideal, frictionless flow with uniform jet area equal to the orifice area $a_2$. In reality, the fluid jet continues contracting downstream of the sharp edge to a minimum area (the <i>vena contracta</i>), and eddy/turbulent losses occur during sudden expansion. Consequently, $Q_{actual}$ is noticeably smaller than $Q_{theoretical}$, giving $C_d &lt; 1$ (typically ~0.60–0.65 for sharp-edged concentric orifices, though exact values depend on tapping geometry and Reynolds number).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>H. Applications</h2></div>
+    <div class="card-body">
+      <ul class="defs">
+        <li><b>Industrial pipelines</b> Water supply mains, chemical plants, oil &amp; gas metering, and HVAC systems.</li>
+        <li><b>Laboratory calibration</b> Standard benchmark for differential-pressure flow measurement and head-loss studies.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Overview/html/index.html">← Back: Overview</a>
+    <a class="btn btn-primary" href="../../Formula/html/index.html">Next: Formula &amp; Calculation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

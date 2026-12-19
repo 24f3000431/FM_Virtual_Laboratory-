@@ -1,0 +1,116 @@
+/* Bernoulli's Theorem Simulation Styles (extends shared/css/theme.css) */
+.wrap { max-width: 1460px; }
+
+.status-strip {
+  margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--sky-mid);
+  border-radius: 12px; padding: 12px 18px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-sm); font-size: 0.88rem;
+}
+.status-strip .step-badge {
+  font-family: var(--font-mono); font-size: 0.66rem; background: var(--sky-mid); color: #fff;
+  padding: 4px 10px; border-radius: 7px; flex: none; letter-spacing: 0.5px;
+}
+.status-strip.done { border-left-color: var(--success); }
+.status-strip.done .step-badge { background: var(--success); }
+
+/* Region A (65%) + Region B (35%) */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+  align-items: start;
+}
+@media (max-width: 1100px) { .sim-grid { grid-template-columns: 1fr; } }
+.sim-grid .card { margin-top: 0; }
+.sim-section { margin-top: 18px; }
+
+.apparatus-stage {
+  background: linear-gradient(180deg, #f8fcff 0%, #ffffff 100%);
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.apparatus-svg { width: 100%; height: auto; display: block; }
+.b-flow-anim { animation: bFlow 1s linear infinite; }
+@keyframes bFlow { to { stroke-dashoffset: -32; } }
+
+.note-bar {
+  margin-top: 10px; font-size: 0.75rem; color: var(--muted); background: #f5faff;
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
+}
+
+/* Controls */
+.ctrl-stack { display: flex; flex-direction: column; gap: 14px; }
+.ctrl-group { margin-bottom: 12px; }
+.ctrl-group:last-child { margin-bottom: 0; }
+.ctrl-title {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.8px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;
+}
+.ctrl-title b { color: var(--sky-dark); font-size: 0.8rem; }
+
+.toggle-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.toggle-box {
+  background: #f7fcff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.toggle-box span { font-size: 0.8rem; font-weight: 600; color: var(--navy); }
+.switch-btn {
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.75rem; border-radius: 20px;
+  border: 1.5px solid var(--line-strong); background: #fff; color: var(--muted); padding: 5px 13px; cursor: pointer;
+}
+.switch-btn.on { background: var(--sky-mid); border-color: var(--sky-mid); color: #fff; box-shadow: 0 0 0 3px rgba(56,189,248,0.18); }
+.switch-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+input[type=range].hud-slider {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--sky-mid) var(--fill, 0%), var(--line) var(--fill, 0%)); outline: none;
+}
+input[type=range].hud-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--sky-mid); box-shadow: 0 1px 4px rgba(0,0,0,0.25); cursor: pointer;
+}
+input[type=range].hud-slider:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.prop-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.prop-chip { background: var(--navy); color: #dff4ff; border-radius: 8px; padding: 7px 10px; }
+.prop-chip .lab { font-family: var(--font-mono); font-size: 0.58rem; opacity: 0.75; text-transform: uppercase; }
+.prop-chip .val { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600; color: #fff; }
+.input-inline { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 0.8rem; }
+
+.meas-readout-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.lcd-chip { background: #f0faff; border: 1px solid var(--line); border-radius: 9px; padding: 7px 8px; text-align: center; }
+.lcd-chip .lab { font-family: var(--font-mono); font-size: 0.58rem; color: var(--muted); text-transform: uppercase; }
+.lcd-chip .val { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700; color: var(--sky-dark); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-sm { padding: 7px 11px; font-size: 0.76rem; }
+.btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.msg-inline { font-size: 0.76rem; margin-top: 8px; display: none; padding: 8px 10px; border-radius: 8px; }
+.msg-inline.show { display: block; }
+.msg-inline.warn { background: var(--amber-bg); color: var(--amber); }
+.msg-inline.ok { background: var(--success-bg); color: var(--success); }
+
+/* Dashboard */
+.results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+.res-tile { background: var(--navy); color: #dff4ff; border-radius: 10px; padding: 10px 12px; }
+.res-tile .lab { font-family: var(--font-mono); font-size: 0.58rem; opacity: 0.75; text-transform: uppercase; }
+.res-tile .val { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 2px; }
+.compare-bar {
+  margin-top: 12px; background: #f0faff; border: 1px solid var(--line); border-radius: 9px;
+  padding: 9px 12px; font-size: 0.82rem; color: var(--navy);
+}
+
+/* Charts & Tables */
+.charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 1020px) { .charts-grid { grid-template-columns: 1fr; } }
+.chart-box { background: #fafdff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.chart-box h3 { font-size: 0.84rem; margin: 0 0 6px; }
+.chart-svg { width: 100%; height: auto; display: block; }
+
+.sel-row { background: #fef9c3 !important; }
+.mini-btn {
+  width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--line-strong);
+  background: #fff; color: var(--muted); cursor: pointer; font-size: 0.72rem;
+}
+.mini-btn.del:hover { border-color: var(--danger); color: var(--danger); }

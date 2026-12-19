@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula — Metacentric Height | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Metacentric Height Experiment" data-subtitle="Determination of metacentric height and initial static stability of a floating body." data-tab="Formula" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>A. Experimental Moment Equilibrium (Manual Principal Formula)</h2></div>
+    <div class="card-body">
+      <div class="formula-box">Heeling Moment = w · x &nbsp;|&nbsp; Restoring Moment = W · GM · tanθ &nbsp;⟹&nbsp; GM = (w · x) / (W · tanθ)</div>
+      <ul class="defs">
+        <li><b>w</b> = horizontal sliding weight mass (kg); <b>x</b> = horizontal displacement from centre (m)</li>
+        <li><b>W</b> = total floating system mass (kg) — keep <i>w</i> and <i>W</i> in identical units</li>
+        <li><b>θ</b> = equilibrium heel angle (degrees or radians)</li>
+        <li><b>Zero-angle note</b> Never evaluate <code>wx / (W tanθ)</code> at θ = 0° (division by zero). Instead, plot GM vs. θ and extrapolate to θ = 0° via linear regression.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>B–G. Theoretical Hydrostatics &amp; Transverse Metacentric Radius</h2></div>
+    <div class="card-body">
+      <div class="formula-box">V = W / ρ &nbsp;|&nbsp; d = V / (L · B<sub>w</sub>) &nbsp;|&nbsp; KB = d / 2 &nbsp;|&nbsp; I<sub>T</sub> = (L · B<sub>w</sub>³) / 12 &nbsp;|&nbsp; BM = I<sub>T</sub> / V</div>
+      <div class="formula-box">KG = Σ(m<sub>i</sub> z<sub>i</sub>) / Σm<sub>i</sub> &nbsp;|&nbsp; GM = KB + BM − KG</div>
+      <ul class="defs">
+        <li><b>I<sub>T</sub></b> = transverse waterplane second moment of area about the longitudinal heel axis (m⁴); uses B<sub>w</sub>³ (transverse beam), not L³.</li>
+        <li><b>Worked Default Example</b> L=0.40 m, B<sub>w</sub>=0.30 m, W=6.00 kg → V=0.0060 m³, d=0.050 m, KB=0.025 m, I<sub>T</sub>=0.0009 m⁴, BM=0.150 m. With z<sub>v</sub>=0.12 m, KG=0.093 m → <b>GM = 0.082 m</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Theory/html/index.html">← Back: Aim &amp; Theory</a>
+    <a class="btn btn-primary" href="../../Setup/html/index.html">Next: Setup →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

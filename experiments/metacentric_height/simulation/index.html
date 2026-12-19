@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metacentric Height — Interactive Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../shared/css/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brandblock">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">
+          <path d="M3 16c3 0 3-2 6-2s3 2 6 2 3-2 6-2M7 13l1-6h8l1 6M12 7V3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Fluid Mechanics Lab · Digital Simulation</div>
+        <h1>Metacentric Height Test Rig</h1>
+        <div class="subtitle">Floating rectangular pontoon stability, G/B/M visualization &amp; zero-angle extrapolation</div>
+      </div>
+    </div>
+    <div class="stab-pill stable" id="stabilityBadge">STABLE</div>
+  </header>
+
+  <!-- ===== REGION A & B ===== -->
+  <div class="sim-grid">
+
+    <!-- REGION A: FLOATING PONTOON -->
+    <div class="card">
+      <div class="card-head">
+        <h2><span class="num">A</span> Floating Pontoon &amp; Heel Indicator</h2>
+        <button class="btn btn-sm" id="geomToggleBtn">Hide Stability Geometry</button>
+      </div>
+      <div class="card-body">
+        <div class="apparatus-stage">
+          <svg class="apparatus-svg" id="apparatusSvg"></svg>
+        </div>
+        <div class="warn-banner" id="warnBanner"></div>
+        <div class="note-bar">
+          <b>Legend:</b> <b style="color:#dc2626;">G</b> = Centre of Gravity · <b style="color:#0284c7;">B</b> = Centre of Buoyancy · <b style="color:#15803d;">M</b> = Metacentre. All dimensions (L=0.40 m, B=0.30 m, D=0.16 m, W=6.00 kg) are configurable simulation defaults.
+        </div>
+      </div>
+    </div>
+
+    <!-- REGION B: WEIGHTS & MEASUREMENT -->
+    <div class="ctrl-stack">
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B1</span> Horizontal Sliding Weight (w)</h2></div>
+        <div class="card-body">
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Position x from Centre</span><b id="xVal">0.0 cm</b></div>
+            <input type="range" class="hud-slider" id="xSlider" min="-14" max="14" value="0" step="0.5">
+            <div class="btn-row">
+              <button class="btn btn-sm" id="leftBtn">← Move Left</button>
+              <button class="btn btn-sm" id="centerXBtn">Centre (0)</button>
+              <button class="btn btn-sm" id="rightBtn">Move Right →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B2</span> Vertical Sliding Weight (m<sub>v</sub>)</h2></div>
+        <div class="card-body">
+          <div class="ctrl-group">
+            <div class="ctrl-title"><span>Height z<sub>v</sub> above Keel</span><b id="zvVal">12.0 cm</b></div>
+            <input type="range" class="hud-slider" id="zvSlider" min="4" max="58" value="12" step="1">
+            <div class="btn-row">
+              <button class="btn btn-sm" id="lowerBtn">↓ Lower</button>
+              <button class="btn btn-sm" id="resetZvBtn">Reset (12 cm)</button>
+              <button class="btn btn-sm" id="raiseBtn">↑ Raise</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2><span class="num">B3</span> Heel Angle &amp; Weights</h2></div>
+        <div class="card-body">
+          <div class="prop-row" style="margin-bottom:10px;">
+            <div class="res-tile" style="padding:8px 10px;"><div class="lab">Auto Heel Angle (θ)</div><div class="val" id="autoThetaDisp">0.00°</div></div>
+            <div class="res-tile" style="padding:8px 10px;"><div class="lab">Live GM</div><div class="val" id="autoGmDisp">0.0820 m</div></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-success btn-sm" id="saveObsBtn">💾 Save Observation</button>
+          </div>
+          <div class="msg-inline" id="obsMsg"></div>
+
+          <div class="prop-row" style="margin-top:10px;">
+            <div><div class="ctrl-title"><span>w Mass (kg)</span></div><input type="number" class="input-inline" id="wMassInput" value="0.30" step="0.05" min="0.05" max="2.0"></div>
+            <div><div class="ctrl-title"><span>m<sub>v</sub> Mass (kg)</span></div><input type="number" class="input-inline" id="mvMassInput" value="1.20" step="0.10" min="0.2" max="4.0"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-sm" id="resetParamsBtn">Reset Defaults</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== REGION C: LIVE STABILITY DASHBOARD ===== -->
+  <div class="card sim-section">
+    <div class="card-head"><h2><span class="num">C</span> Live Stability &amp; Hydrostatics Dashboard</h2></div>
+    <div class="card-body">
+      <div class="results-grid">
+        <div class="res-tile"><div class="lab">Total Mass (W)</div><div class="val" id="dashW">6.00 kg</div></div>
+        <div class="res-tile"><div class="lab">Draft (d)</div><div class="val" id="dashDraft">5.00 cm</div></div>
+        <div class="res-tile"><div class="lab">KB</div><div class="val" id="dashKB">0.0250 m</div></div>
+        <div class="res-tile"><div class="lab">BM = I_T / V</div><div class="val" id="dashBM">0.1500 m</div></div>
+        <div class="res-tile"><div class="lab">KG</div><div class="val" id="dashKG">0.0930 m</div></div>
+        <div class="res-tile"><div class="lab">GM = KB+BM−KG</div><div class="val" id="dashGM">0.0820 m</div></div>
+        <div class="res-tile"><div class="lab">Heeling Moment</div><div class="val" id="dashMh">0.000 N·m</div></div>
+        <div class="res-tile"><div class="lab">Equilibrium θ</div><div class="val" id="dashTheta">0.00°</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GRAPHS & EXTRAPOLATION ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">D</span> Stability Graphs &amp; Zero-Angle Extrapolation</h2>
+      <span class="hint" id="zeroGmDisp" style="font-weight:700; color:var(--sky-dark);">Extrapolated GM(0): —</span>
+    </div>
+    <div class="card-body">
+      <div class="charts-grid">
+        <div class="chart-box"><h3>1. GM vs. Heel Angle |θ|</h3><svg class="chart-svg" id="gGmVsTheta"></svg></div>
+        <div class="chart-box"><h3>2. Heel Angle θ vs. Displacement x</h3><svg class="chart-svg" id="gThetaVsX"></svg></div>
+        <div class="chart-box"><h3>3. GM vs. Vertical Weight z<sub>v</sub></h3><svg class="chart-svg" id="gGmVsZv"></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OBSERVATION TABLE ===== -->
+  <div class="card sim-section">
+    <div class="card-head">
+      <h2><span class="num">E</span> Observation Table — <span id="avgGmDisp" style="color:var(--sky-dark); font-size:0.85rem;">Avg GM: —</span></h2>
+      <div class="btn-row">
+        <button class="btn btn-sm" id="exportCsvBtn">⬇ Export CSV</button>
+        <button class="btn btn-sm" id="clearAllBtn">Clear All</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>S.No.</th><th>w (kg)</th><th>W (kg)</th><th>Distance x (m)</th><th>Tilt θ (deg)</th><th>GM = wx/(W tanθ) (m)</th><th>Action</th></tr>
+          </thead>
+          <tbody id="obsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="physics.js"></script>
+<script src="observations.js"></script>
+<script src="charts.js"></script>
+<script src="apparatus.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

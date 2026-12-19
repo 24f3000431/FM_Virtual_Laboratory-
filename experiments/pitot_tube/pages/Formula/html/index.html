@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula — Pitot Tube | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Pitot Tube Experiment" data-subtitle="Measurement of fluid velocity using stagnation pressure and determination of coefficient of velocity." data-tab="Formula" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>A–C. Manometer Difference &amp; Hydrostatic Equations</h2></div>
+    <div class="card-body">
+      <div class="formula-box">x = |h₁ − h₂|</div>
+      <ul class="defs">
+        <li><b>Conventional U-Tube (Heavier Fluid, S<sub>m</sub> &gt; S<sub>f</sub>)</b> <code>h = x · (Sₘ / S_f − 1)</code> &nbsp;(for mercury &amp; water: <b>h = 12.6 · x</b>)</li>
+        <li><b>Inverted U-Tube (Lighter Fluid, S<sub>m</sub> &lt; S<sub>f</sub>)</b> <code>h = x · (1 − Sₘ / S_f)</code></li>
+        <li><b>Direct Piezometer Columns</b> <code>h = |h₁ − h₂| = H_total − H_static</code> (directly in cm/m of flowing fluid)</li>
+      </ul>
+      <div style="background:var(--amber-bg); color:var(--amber); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:0.84rem;">
+        <b>Manual Consistency Note:</b> The supplied manual mentions an inverted U-tube in the text while printing <code>h = x(S_g/S_0 - 1)</code> in the observation sheet. Our simulation supports both heavier-fluid U-tube and lighter-fluid inverted U-tube modes and displays the active equation explicitly.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">02</span>D–J. Velocity, Discharge, Φ &amp; Graph Regression</h2></div>
+    <div class="card-body">
+      <div class="formula-box">V<sub>th</sub> = √(2gh) &nbsp;|&nbsp; Q<sub>a</sub> = (A<sub>t</sub>·H)/T &nbsp;|&nbsp; a = πd²/4 &nbsp;|&nbsp; V<sub>a</sub> = Q<sub>a</sub>/a &nbsp;|&nbsp; Φ = V<sub>a</sub>/V<sub>th</sub></div>
+      <div class="formula-box">Graph Method: V<sub>a</sub> = Φ√(2g) · √h &nbsp;⟹&nbsp; Slope m = Φ√(2g) &nbsp;⟹&nbsp; Φ<sub>graph</sub> = m / √(2g)</div>
+      <ul class="defs">
+        <li><b>Important</b> Do not confuse slope <i>m</i> with Φ itself—divide slope <i>m</i> by √(2g) (in consistent units: √(2×981) ≈ 44.29 cm⁰·⁵/s for cm-s).</li>
+        <li><b>Unit conversions</b> 1 m = 100 cm &nbsp;|&nbsp; 1 m² = 10⁴ cm² &nbsp;|&nbsp; 1 m³ = 10⁶ cm³ &nbsp;|&nbsp; 1 L = 1000 cm³ &nbsp;|&nbsp; 1 cm³/s = 10⁻⁶ m³/s</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Theory/html/index.html">← Back: Aim &amp; Theory</a>
+    <a class="btn btn-primary" href="../../Setup/html/index.html">Next: Setup →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>

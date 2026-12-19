@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aim &amp; Theory — Metacentric Height | Virtual Fluid Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../shared/css/theme.css">
+</head>
+<body data-title="Metacentric Height Experiment" data-subtitle="Determination of metacentric height and initial static stability of a floating body." data-tab="Theory" data-overview="true">
+<div class="wrap">
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>A–F. Buoyancy, G, B, M &amp; Metacentric Height</h2></div>
+    <div class="card-body">
+      <p><b>Aim:</b> To find metacentric height and initial static stability of a floating body.</p>
+      <div class="formula-box">F<sub>B</sub> = ρ · g · V<sub>displaced</sub> = W · g &nbsp;&nbsp;|&nbsp;&nbsp; GM = KB + BM − KG = BM − BG</div>
+      <ul class="defs">
+        <li><b>Centre of Gravity (G)</b> Point through which the total weight of the floating system acts vertically downward.</li>
+        <li><b>Centre of Buoyancy (B)</b> Centroid of the displaced water volume through which F<sub>B</sub> acts vertically upward.</li>
+        <li><b>Metacentre (M)</b> Intersection of the tilted buoyancy line of action with the original upright centreline (for small heel angles).</li>
+        <li><b>Restoring Moment</b> M<sub>R</sub> = W · g · GM · sinθ (returns a stable body upright when GM &gt; 0).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2><span class="num">01</span>G. Three Stability Conditions</h2></div>
+    <div class="card-body">
+      <div class="exp-grid">
+        <div class="exp-card" style="cursor:default;">
+          <span class="tag" style="background:var(--success-bg);color:var(--success);">GM &gt; 0 · Stable</span>
+          <h3>M above G</h3>
+          <svg viewBox="0 0 180 110" style="width:100%;height:auto;">
+            <line x1="90" y1="15" x2="90" y2="95" stroke="#64748b" stroke-dasharray="4 3"/>
+            <circle cx="90" cy="30" r="4.5" fill="#15803d"/><text x="98" y="34" font-family="IBM Plex Mono" font-size="10" fill="#15803d">M</text>
+            <circle cx="90" cy="60" r="4.5" fill="#dc2626"/><text x="98" y="64" font-family="IBM Plex Mono" font-size="10" fill="#dc2626">G</text>
+            <circle cx="105" cy="82" r="4.5" fill="#0284c7"/><text x="113" y="86" font-family="IBM Plex Mono" font-size="10" fill="#0284c7">B</text>
+          </svg>
+          <p>Buoyancy and weight form a restoring couple that returns the body upright.</p>
+        </div>
+        <div class="exp-card" style="cursor:default;">
+          <span class="tag" style="background:var(--amber-bg);color:var(--amber);">GM = 0 · Neutral</span>
+          <h3>M coincides with G</h3>
+          <svg viewBox="0 0 180 110" style="width:100%;height:auto;">
+            <line x1="90" y1="15" x2="90" y2="95" stroke="#64748b" stroke-dasharray="4 3"/>
+            <circle cx="90" cy="52" r="5" fill="#b45309"/><text x="98" y="56" font-family="IBM Plex Mono" font-size="10" fill="#b45309">M = G</text>
+            <circle cx="100" cy="82" r="4.5" fill="#0284c7"/><text x="108" y="86" font-family="IBM Plex Mono" font-size="10" fill="#0284c7">B</text>
+          </svg>
+          <p>No initial restoring or overturning moment develops under small tilt.</p>
+        </div>
+        <div class="exp-card" style="cursor:default;">
+          <span class="tag" style="background:#fee2e2;color:var(--danger);">GM &lt; 0 · Unstable</span>
+          <h3>M below G</h3>
+          <svg viewBox="0 0 180 110" style="width:100%;height:auto;">
+            <line x1="90" y1="15" x2="90" y2="95" stroke="#64748b" stroke-dasharray="4 3"/>
+            <circle cx="90" cy="34" r="4.5" fill="#dc2626"/><text x="98" y="38" font-family="IBM Plex Mono" font-size="10" fill="#dc2626">G</text>
+            <circle cx="90" cy="64" r="4.5" fill="#15803d"/><text x="98" y="68" font-family="IBM Plex Mono" font-size="10" fill="#15803d">M</text>
+            <circle cx="102" cy="84" r="4.5" fill="#0284c7"/><text x="110" y="88" font-family="IBM Plex Mono" font-size="10" fill="#0284c7">B</text>
+          </svg>
+          <p>Buoyancy and weight create an overturning couple that increases tilt.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagefoot">
+    <a class="btn" href="../../Overview/html/index.html">← Back: Overview</a>
+    <a class="btn btn-primary" href="../../Formula/html/index.html">Next: Formula &amp; Calculation →</a>
+  </div>
+
+</div>
+<script src="../../../../../shared/js/layout.js"></script>
+</body>
+</html>
